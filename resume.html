@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JiaWen Shen · 履歷 / Resume</title>
+<meta name="description" content="JiaWen Shen — Design Engineering Team Lead. Product design, AI-enabled design workflows, design systems delivery.">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --border: #e5e7eb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    margin: 0;
+    padding: 40px 24px 80px;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { font-size: 32px; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.02em; }
+  .headline { color: var(--fg); font-size: 15px; margin-bottom: 4px; }
+  .location { color: var(--muted); font-size: 14px; }
+  nav.links { margin-top: 14px; font-size: 14px; }
+  nav.links a { color: var(--accent); text-decoration: none; margin-right: 14px; }
+  nav.links a:hover { text-decoration: underline; }
+
+  .tabs { display: flex; gap: 4px; margin-bottom: 28px; border-bottom: 1px solid var(--border); }
+  .tab-btn {
+    background: none; border: none; border-bottom: 2px solid transparent;
+    padding: 10px 18px; font-size: 14px; font-weight: 600; color: var(--muted);
+    cursor: pointer; font-family: inherit;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .lang-panel { display: none; }
+  .lang-panel.active { display: block; }
+
+  h2.section {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin: 36px 0 14px; font-weight: 600;
+  }
+  .summary { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; }
+  .summary p { margin: 0 0 12px; }
+  .summary p:last-child { margin-bottom: 0; }
+  .summary h3 { font-size: 15px; margin: 18px 0 8px; }
+  .summary ul { margin: 0 0 12px; padding-left: 20px; }
+
+  .job { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; margin-bottom: 12px; }
+  .job h3 { font-size: 18px; margin: 0 0 2px; font-weight: 700; }
+  .job .tenure { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+  .role { border-top: 1px dashed var(--border); padding-top: 12px; margin-top: 12px; }
+  .role:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+  .role h4 { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
+  .role .meta { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  .role ul, .role ol { margin: 0; padding-left: 20px; }
+  .role li { margin-bottom: 4px; }
+  .role p { margin: 0 0 8px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .cell { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; }
+  .cell h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+  .cell ul { margin: 0; padding-left: 18px; }
+  .cell li { margin-bottom: 3px; }
+  .cell .edu { margin-bottom: 10px; }
+  .cell .edu:last-child { margin-bottom: 0; }
+  .cell .edu strong { display: block; font-weight: 600; }
+  .cell .edu span { color: var(--muted); font-size: 13px; }
+
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>JiaWen Shen</h1>
+  <div class="headline">Design Engineering Team Lead · 10+ Years in Product Design · Team Leadership · Helping Design Teams Transition to AI-Enabled Product Development</div>
+  <div class="location">Taipei, Taipei City, Taiwan</div>
+  <nav class="links">
+    <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">LinkedIn</a>
+    <a href="https://github.com/JiaWen-Shen">GitHub</a>
+    <a href="index.html">作品集 / Portfolio</a>
+  </nav>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" data-lang="zh" role="tab">中文</button>
+  <button class="tab-btn" data-lang="en" role="tab">English</button>
+</div>
+
+<!-- ======================= 中文 ======================= -->
+<div class="lang-panel active" id="panel-zh">
+
+<h2 class="section">簡介</h2>
+<div class="summary">
+  <p>我是具有 10 年以上軟體產品設計經驗的設計師，後轉為設計工程師，負責為設計團隊導入 AI 工作流，另有 2 年設計部門管理經驗。身為設計工程師，我協助設計師團隊了解 AI 開發的方式，以及基本的軟體工程知識，並舉辦內部 GitHub 分享，降低團隊從設計跨足開發實作的障礙，以便整合入開發團隊的工作流程，使設計師們快速藉由 AI 產出設計原型的同時，同樣能夠穩定、並成為可靠可交付的 prototype。</p>
+  <h3>現在在做什麼</h3>
+  <p>我負責設計團隊的工程實作，以及團隊帶領與工作流程設計。工作聚焦在兩道接縫：</p>
+  <ul>
+    <li><strong>設計師 ↔ AI</strong>——把 AI 整合進設計師的工作流程、推動全團隊採用，並協助設計師在不犧牲創作判斷的前提下放大產出。</li>
+    <li><strong>設計師 ↔ 下游團隊（RD、行銷）</strong>——銜接設計系統與設計工具、把設計工作整合進專案 repo，並建立不會在最後一哩路斷掉的交付迴圈。</li>
+  </ul>
+  <p>一次性的 AI 產出很容易。要讓它在真實的產品生產線裡可靠、可重複、真的有用，是設計與軟體工程的挑戰。</p>
+  <h3>近期工作</h3>
+  <ul>
+    <li>團隊共識用的 voice-extractor 工作流程——以創新的方式整合跨區域、跨文化的團隊，收集並凝聚團隊共識，取代傳統 moodboard，把需求收斂成共享的創作方向，成為行銷與設計之間的橋樑。</li>
+    <li>設計團隊 AI 導入——建立內部訓練與支援，讓設計師有信心進入 AI 生態系。</li>
+    <li>設計 agent 與 harness 設定——協助設計師即時上手進入開發流程，並製作出可協作、可維護的設計成品。</li>
+  </ul>
+  <p>背景：從設計跨足開發，因為 AI 而賦能，但仍然謹慎看待 AI 產出，並不斷學習軟體工程知識。中文母語、工作級英文，現居台北。</p>
+</div>
+
+<h2 class="section">工作經歷</h2>
+
+<div class="job">
+  <h3>Trend Micro</h3>
+  <div class="tenure">4 年 3 個月 · 台北</div>
+
+  <div class="role">
+    <h4>Design Engineering Team Lead</h4>
+    <div class="meta">2026 年 2 月 – 2026 年 12 月 31 日（11 個月）</div>
+    <ul>
+      <li>團隊共識用的 voice-extractor 工作流程——以創新的方式整合跨區域、跨文化的團隊，收集並凝聚團隊共識，取代傳統 moodboard，把需求收斂成共享的創作方向，成為行銷與設計之間的橋樑。</li>
+      <li>設計團隊 AI 導入——內部訓練，帶設計師進入 AI 生態系。</li>
+      <li>設計 agent 與 harness 設定——協助設計師即時上手進入開發流程，並製作出可協作、可維護的設計成品。</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <h4>User Experience Designer</h4>
+    <div class="meta">2024 年 2 月 – 2026 年 1 月（2 年）</div>
+    <ul>
+      <li>設計一款 Web3 交易安全工具的產品規格、user flow 與 UI（以 MetaMask plug-in 形式上線，並整合進一家硬體錢包廠商的內嵌服務）。</li>
+      <li>與外部夥伴（硬體錢包廠商）合作開發內嵌式交易安全服務，並擔任主要對接窗口。</li>
+      <li>建立完整的 Web3 user persona。</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <h4>Product Manager (Web3)</h4>
+    <div class="meta">2023 年 12 月 – 2024 年 2 月（3 個月）</div>
+    <ol>
+      <li>專責 Web3 資安領域的合作與協調，發起並建立商務提案、與外部夥伴談判，並推動合作落地。</li>
+      <li>構思並制定產品計畫、撰寫規格，統合從行銷到開發的跨職能團隊，成功交付具影響力的產品強化策略。</li>
+    </ol>
+  </div>
+
+  <div class="role">
+    <h4>Senior UX UI designer (Web3)</h4>
+    <div class="meta">2022 年 10 月 – 2024 年 1 月（1 年 4 個月）</div>
+    <ol>
+      <li>專責 Web3 資安，包含需求追蹤與規格定義，建立端到端的產品設計。</li>
+      <li>與供應商協作，透過有效溝通推動跨方開發。</li>
+    </ol>
+  </div>
+</div>
+
+<div class="job">
+  <h3>InQuartik</h3>
+  <div class="tenure">4 年 10 個月 · 台北</div>
+
+  <div class="role">
+    <h4>Design Manager</h4>
+    <div class="meta">2020 年 1 月 – 2022 年 5 月（2 年 5 個月）</div>
+    <p>擔任設計主管，帶領設計部門並使其與公司目標對齊。為所有設計師建立框架、導入設計審查流程，並促成跨職能整合。同時積極參與策略決策，在公司轉型為企業級 SaaS 的過程中扮演關鍵角色。透過參與策略討論並運用設計專業，協助組織完成轉型，並確保設計行動與更大的商業目標一致。</p>
+  </div>
+
+  <div class="role">
+    <h4>Senior UX Designer</h4>
+    <div class="meta">2017 年 8 月 – 2020 年 12 月（3 年 5 個月）</div>
+    <p>InQuartik 做的是智慧財產權產業的雲端資料解決方案，主要以 web service 形式發展網路服務。身為 UX/UI 設計師，我深入挖掘使用者需求，不放棄找出真正的問題。因此我們發起數十項使用者研究活動；在高度受限的 B2B 市場中，以二手資料等方式蒐集使用者需求。透過審慎的假設與 SCRUM 方法論，採用 design sprint 並持續檢驗、優化與迭代設計，並始終與開發團隊保持高度同步。</p>
+  </div>
+</div>
+
+<div class="job">
+  <h3>MobiCloudService</h3>
+  <div class="tenure">Senior UX Designer, Project manager · 2014 年 7 月 – 2017 年 7 月（3 年 1 個月）· 台北</div>
+  <div class="role">
+    <p>魔幣雲是一間網路電商平台顧問公司，提供平台建構及設定服務，且更近一步為客戶提供額外的行銷規劃。原先我任職於產品開發部門，主要負責與設計師和工程師溝通，由 PM 或主管方承接需求後進行規劃與製作溝通。後期因為直接與客戶接觸的機會增加，慢慢轉向 PM 角色，透過直接與客戶溝通、引導需求後，確立規格，再與開發部門合作製作產品。</p>
+    <p>職務內容涵蓋：電子商務平台溝通與維護、客戶維繫與需求溝通、前端網頁修改、規格討論與規劃、功能架構確認、介面設計、原型製作。</p>
+  </div>
+</div>
+
+<div class="job">
+  <h3>Primax Electronics Ltd.</h3>
+  <div class="tenure">User Experience Engineer · 2013 年 9 月 – 2014 年 6 月（10 個月）· 台北</div>
+  <div class="role">
+    <p>負責：可用性測試、人因研究、使用者需求研究。</p>
+    <ul>
+      <li>規劃並執行 ODM 產品的可用性評估。</li>
+      <li>執行大量使用者研究，並快速提出設計建議。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="job">
+  <h3>Playcoo Corporation, Gamania</h3>
+  <div class="tenure">Game Planner · 2010 年 10 月 – 2012 年 10 月（2 年 1 個月）</div>
+  <div class="role">
+    <p>負責：遊戲設計與實作。</p>
+    <ul>
+      <li>設計遊戲機制，包含流程與使用者介面，並跨部門溝通。</li>
+      <li>參與完整設計流程。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="job">
+  <h3>Children are us Foundation</h3>
+  <div class="tenure">Marketing &amp; Customer Service · 2009 年 10 月 – 2010 年 8 月（11 個月）</div>
+  <div class="role">
+    <p>負責：CRM 行銷、公益活動。</p>
+    <ul>
+      <li>規劃並執行 CRM 行銷。</li>
+      <li>與外部夥伴進行商務開發，規劃並執行公益活動。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">Side Projects</h2>
+<div class="job">
+  <div class="role">
+    <h4>holylot.app</h4>
+    <div class="meta"><a href="https://holylot.app">holylot.app</a></div>
+    <ul>
+      <li>獨立製作、運營的非營利解籤網站。</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <h4>Qoome</h4>
+    <div class="meta">2026 年 6 月 – 現在</div>
+    <ul>
+      <li>線上醫療 AI 顧問與內容經營開發，協助提升 AI 產出品質。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">學歷・技能・語言</h2>
+<div class="grid">
+  <div class="cell">
+    <h3>學歷</h3>
+    <div class="edu"><strong>Carnegie Mellon University — Integrated Innovation Institute</strong><span>Master's degree, Integrated Innovation · 2025 年 5 月起 · 在學中，預計 2027 年畢業</span></div>
+    <div class="edu"><strong>高雄醫學大學</strong><span>Master's degree, Psychology · 2005 – 2009</span></div>
+    <div class="edu"><strong>高雄醫學大學</strong><span>Bachelor of Applied Science (B.A.Sc.), Psychology · 2001 – 2005</span></div>
+  </div>
+  <div class="cell">
+    <h3>Top Skills</h3>
+    <ul>
+      <li>Design Engineering</li>
+      <li>Game Design</li>
+      <li>Social Psychology</li>
+    </ul>
+    <h3 style="margin-top:14px">語言</h3>
+    <ul>
+      <li>英文（Professional Working）</li>
+      <li>中文（Native or Bilingual）</li>
+    </ul>
+  </div>
+  <div class="cell">
+    <h3>證照</h3>
+    <ul>
+      <li>Methods &amp; Tools for Product Innovation</li>
+      <li>Graduate-Level Certificate Product Design Innovation</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">聯絡方式</h2>
+<div class="summary">
+  <p>請透過 <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">LinkedIn</a> 聯絡。本頁為公開頁面，不刊登 email 與電話。</p>
+</div>
+
+</div><!-- /panel-zh -->
+
+<!-- ======================= English ======================= -->
+<div class="lang-panel" id="panel-en">
+
+<h2 class="section">Summary</h2>
+<div class="summary">
+  <p>I'm a designer with over 10 years of experience in software product design, now working as a design engineer responsible for bringing AI workflows to the design team. Earlier in my career I spent two years managing design departments. As a design engineer, I help the design team understand how AI-assisted development works and the software engineering basics behind it, and I run internal GitHub sessions that lower the barrier for designers moving from design into implementation. The aim is to fit that work into the development team's workflow, so designers can turn out design prototypes quickly with AI and those prototypes still hold up as reliable, deliverable work.</p>
+  <h3>What I'm doing now</h3>
+  <p>I handle the engineering implementation for the design team, along with team leadership and workflow design. My work focuses on two seams:</p>
+  <ul>
+    <li><strong>Designers ↔ AI</strong> — integrating AI into designers' workflows, building adoption across the team, and helping designers scale their craft without losing creative judgment.</li>
+    <li><strong>Designers ↔ downstream teams (RD, Marketing)</strong> — bridging design systems and design tools, integrating design work into project repositories, and building handoff loops that keep the last mile from breaking.</li>
+  </ul>
+  <p>One-off AI outputs are easy. Making them reliable, repeatable, and useful inside a real product pipeline is a design and software engineering challenge.</p>
+  <h3>Recent work</h3>
+  <ul>
+    <li>A voice-extractor workflow for team alignment — a new way to bring teams across regions and cultures together, gathering and converging the team's views in place of a traditional moodboard, settling requirements into a shared creative direction, and acting as the bridge between marketing and design.</li>
+    <li>Design-team AI onboarding — creating internal training and support that help designers enter the AI ecosystem with confidence.</li>
+    <li>Design agents and harness setups — helping designers get into the development workflow right away and produce design work that others can collaborate on and maintain.</li>
+  </ul>
+  <p>Background: a designer who moved from design into development, enabled by AI but still careful about what AI produces, and always learning more software engineering. Native Mandarin, working English. Based in Taipei.</p>
+</div>
+
+<h2 class="section">Experience</h2>
+
+<div class="job">
+  <h3>Trend Micro</h3>
+  <div class="tenure">4 years 3 months · Taipei</div>
+
+  <div class="role">
+    <h4>Design Engineering Team Lead</h4>
+    <div class="meta">February 2026 – December 31, 2026 (11 months)</div>
+    <ul>
+      <li>A voice-extractor workflow for team alignment — a new way to bring teams across regions and cultures together, gathering and converging the team's views in place of a traditional moodboard, settling requirements into a shared creative direction, and acting as the bridge between marketing and design.</li>
+      <li>Design-team AI onboarding — internal training that brings designers into the AI ecosystem.</li>
+      <li>Design agents and harness setups — helping designers get into the development workflow right away and produce design work that others can collaborate on and maintain.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <h4>User Experience Designer</h4>
+    <div class="meta">February 2024 – January 2026 (2 years)</div>
+    <ul>
+      <li>Designed product specifications, user flow, and UI for a Web3 transaction security tool (deployed as a MetaMask plug-in and integrated with a hardware wallet vendor's embedded service).</li>
+      <li>Collaborated with an external partner (hardware wallet vendor) to develop an embedded transaction security service, acting as the main point of contact.</li>
+      <li>Developed detailed Web3 user personas.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <h4>Product Manager (Web3)</h4>
+    <div class="meta">December 2023 – February 2024 (3 months)</div>
+    <ol>
+      <li>Dedicated to Web3 security collaboration and coordination, initiated and built business proposals, negotiated with external partners, and facilitated the collaboration and coordination.</li>
+      <li>Conceived and developed product plans, crafted specifications, and orchestrated cross-functional teams from marketing to devs to execute and deliver an impactful product enhancement strategy successfully.</li>
+    </ol>
+  </div>
+
+  <div class="role">
+    <h4>Senior UX UI designer (Web3)</h4>
+    <div class="meta">October 2022 – January 2024 (1 year 4 months)</div>
+    <ol>
+      <li>Dedicated to Web3 security, including requirement tracking and spec definition, built end-to-end product design.</li>
+      <li>Coordinated with vendors to facilitate cross-party development through effective communication and collaboration.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="job">
+  <h3>InQuartik</h3>
+  <div class="tenure">4 years 10 months · Taipei</div>
+
+  <div class="role">
+    <h4>Design Manager</h4>
+    <div class="meta">January 2020 – May 2022 (2 years 5 months)</div>
+    <p>As a design manager, I led the design departments, aligning them with the company's goals. I established frameworks for all designers, implemented a design review process, and facilitated cross-functional integrations. Additionally, I actively contributed to strategic decision-making, playing a key role in the pivot to enterprise SaaS companies. By actively participating in strategy discussions and leveraging my design expertise, I helped guide the organizations toward successful transitions and ensured the alignment of design initiatives with broader business objectives.</p>
+  </div>
+
+  <div class="role">
+    <h4>Senior UX Designer</h4>
+    <div class="meta">August 2017 – December 2020 (3 years 5 months)</div>
+    <p>InQuartik works on cloud-based data solutions in the intellectual property industry. We aim to develop internet service mainly based on web service. As a UX/UI designer, I dig deep into the user's need, never give up to figure out what is the real problem. So we initiate dozens of user research activities, in the highly constrained B2B market we collect user needs by such as 2nd-handed data. With careful hypothesis and SCRUM methodology, we adopted the design sprint and keep improving our design by examining it, never stop optimize and iterate, and always highly sync with dev team.</p>
+  </div>
+</div>
+
+<div class="job">
+  <h3>MobiCloudService</h3>
+  <div class="tenure">Senior UX Designer, Project manager · July 2014 – July 2017 (3 years 1 month) · Taipei</div>
+  <div class="role">
+    <p>MobiCloudService is a consultancy for online e-commerce platforms. It builds and configures platforms for clients, and goes one step further to provide additional marketing planning. I started in the product development department, where my main job was communicating with designers and engineers: a PM or a manager took in the requirement, and I then handled the planning and the production communication. Later I had more direct contact with clients, so I moved gradually into a PM role — talking to clients directly, drawing out requirements, settling the spec, and then working with the development department to build the product.</p>
+    <p>Scope of work: e-commerce platform communication and maintenance, client relationship and requirement communication, front-end web page edits, spec discussion and planning, feature architecture sign-off, interface design, and prototyping.</p>
+  </div>
+</div>
+
+<div class="job">
+  <h3>Primax Electronics Ltd.</h3>
+  <div class="tenure">User Experience Engineer · September 2013 – June 2014 (10 months) · Taipei</div>
+  <div class="role">
+    <p>Worked for: Usability test, Human factor research, User need research.</p>
+    <ul>
+      <li>Planned and executed usability evaluation of ODM products.</li>
+      <li>Implemented massive user researches and quickly proposed design suggestions.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="job">
+  <h3>Playcoo Corporation, Gamania</h3>
+  <div class="tenure">Game Planner · October 2010 – October 2012 (2 years 1 month)</div>
+  <div class="role">
+    <p>Worked for: Game design and implement.</p>
+    <ul>
+      <li>Designed game mechanisms, for the flow and user interface, and communicated across departments.</li>
+      <li>Involved in the whole design process.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="job">
+  <h3>Children are us Foundation</h3>
+  <div class="tenure">Marketing &amp; Customer Service · October 2009 – August 2010 (11 months)</div>
+  <div class="role">
+    <p>Worked for: CRM marketing, Charity campaigns.</p>
+    <ul>
+      <li>Planned and executed CRM marketing.</li>
+      <li>Business developed with outer companion, planned and executed charity campaigns.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">Side Projects</h2>
+<div class="job">
+  <div class="role">
+    <h4>holylot.app</h4>
+    <div class="meta"><a href="https://holylot.app">holylot.app</a></div>
+    <ul>
+      <li>A non-profit fortune-stick reading site I built and run on my own.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <h4>Qoome</h4>
+    <div class="meta">June 2026 – present</div>
+    <ul>
+      <li>An online medical AI advisory and content operation, where I work on raising the quality of what the AI produces.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">Education · Skills · Languages</h2>
+<div class="grid">
+  <div class="cell">
+    <h3>Education</h3>
+    <div class="edu"><strong>Carnegie Mellon University — Integrated Innovation Institute</strong><span>Master's degree, Integrated Innovation · May 2025 – in progress, expected 2027</span></div>
+    <div class="edu"><strong>Kaohsiung Medical University</strong><span>Master's degree, Psychology · 2005 – 2009</span></div>
+    <div class="edu"><strong>Kaohsiung Medical University</strong><span>Bachelor of Applied Science (B.A.Sc.), Psychology · 2001 – 2005</span></div>
+  </div>
+  <div class="cell">
+    <h3>Top Skills</h3>
+    <ul>
+      <li>Design Engineering</li>
+      <li>Game Design</li>
+      <li>Social Psychology</li>
+    </ul>
+    <h3 style="margin-top:14px">Languages</h3>
+    <ul>
+      <li>English (Professional Working)</li>
+      <li>Chinese (Native or Bilingual)</li>
+    </ul>
+  </div>
+  <div class="cell">
+    <h3>Certifications</h3>
+    <ul>
+      <li>Methods &amp; Tools for Product Innovation</li>
+      <li>Graduate-Level Certificate Product Design Innovation</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section">Contact</h2>
+<div class="summary">
+  <p>Reach me through <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">LinkedIn</a>. This page is public, so it carries no email address and no phone number.</p>
+</div>
+
+</div><!-- /panel-en -->
+
+<footer>
+  經歷、學歷與職稱以 <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">LinkedIn</a> 為準。專案成果見<a href="portfolio.html">作品集</a>。
+  <br>Experience, education and titles follow <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">LinkedIn</a>. Project outcomes are in the <a href="portfolio.html">portfolio</a>.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.tab-btn');
+  var LANGS = { zh: 'zh-TW', en: 'en' };
+  function setLang(lang) {
+    if (!LANGS[lang]) { lang = 'zh'; }
+    btns.forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lang); });
+    document.querySelectorAll('.lang-panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + lang);
+    });
+    document.documentElement.lang = LANGS[lang];
+    try { localStorage.setItem('resume-lang', lang); } catch (e) {}
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+  var saved;
+  try { saved = localStorage.getItem('resume-lang'); } catch (e) {}
+  setLang(saved || (navigator.language && navigator.language.indexOf('zh') === 0 ? 'zh' : 'zh'));
+})();
+</script>
+
+</body>
+</html>
