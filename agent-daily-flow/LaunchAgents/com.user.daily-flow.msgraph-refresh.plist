@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.daily-flow.msgraph-refresh</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>__SCRIPTS_DIR__/cron/msgraph-refresh.sh</string>
+    </array>
+    <key>StartInterval</key>
+    <integer>3000</integer>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>StandardOutPath</key>
+    <string>__HOME__/Library/Logs/daily-flow/launchd-msgraph-refresh.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/Library/Logs/daily-flow/launchd-msgraph-refresh.log</string>
+</dict>
+</plist>

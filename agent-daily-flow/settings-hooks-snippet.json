@@ -1,0 +1,42 @@
+{
+  "_comment": "Merge these entries into your ~/.claude/settings.json hooks section. Do NOT replace your existing hooks — append. The install-hooks.sh script can do this for you.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash <REPLACE-WITH-PATH-TO>/hooks/daily-flow-inject.sh",
+            "statusMessage": "Pre-computing daily flow context...",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash <REPLACE-WITH-PATH-TO>/hooks/gh-repo-create-ledger.sh",
+            "statusMessage": "Checking gh repo create..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash <REPLACE-WITH-PATH-TO>/hooks/git-add-all-warn.sh",
+            "statusMessage": "Checking git add scope..."
+          }
+        ]
+      }
+    ]
+  }
+}

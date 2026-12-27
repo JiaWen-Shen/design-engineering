@@ -1,0 +1,26 @@
+# design-engineering
+
+Public, de-identified samples of design engineering work by JiaWen Shen, kept here so the
+[portfolio](https://jiawen-shen.github.io/portfolio.html) can link to something real.
+
+| Folder | What it is |
+|---|---|
+| [`github-for-designers/`](github-for-designers/) | A six-week GitHub and AI agent course for product designers: slide pages, a Git cheat sheet, and a Figma-to-Git mental model diagram. |
+| [`ai-env-healthcheck/`](ai-env-healthcheck/) | A double-clickable environment health check for macOS and Windows, with the interview form and the regression tests that go with it. |
+| [`agent-daily-flow/`](agent-daily-flow/) | Session lifecycle automation: start-of-day, cross-device and end-of-day hooks, packaged as a shared team skill. |
+| [`skill-telemetry/`](skill-telemetry/) | The proposal page for skill usage telemetry and a context budget guardrail. |
+
+## What was removed
+
+Everything here is a copy, not the working original. Before publication each file was edited
+to remove employer infrastructure, internal program and repository names, colleague names,
+and two screenshots that showed an unreleased product screen and a personal machine. Where a
+screenshot was removed the page says so in place of the image. Numbers in the telemetry page
+are illustrative placeholders from the original proposal, not measured usage.
+
+So the code reads as it did, but hostnames, account modes and branch names are generic. Do
+not treat these as runnable against any real system.
+
+## License
+
+No license is granted. The work is published for review, not for reuse.
