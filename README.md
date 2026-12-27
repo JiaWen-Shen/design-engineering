@@ -7,7 +7,6 @@ Public, de-identified samples of design engineering work by JiaWen Shen, kept he
 |---|---|
 | [`github-for-designers/`](github-for-designers/) | A six-week GitHub and AI agent course for product designers: slide pages, a Git cheat sheet, and a Figma-to-Git mental model diagram. |
 | [`ai-env-healthcheck/`](ai-env-healthcheck/) | A double-clickable environment health check for macOS and Windows, with the interview form and the regression tests that go with it. |
-| [`agent-daily-flow/`](agent-daily-flow/) | Session lifecycle automation: start-of-day, cross-device and end-of-day hooks, packaged as a shared team skill. |
 | [`skill-telemetry/`](skill-telemetry/) | The proposal page for skill usage telemetry and a context budget guardrail. |
 
 ## What was removed
