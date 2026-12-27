@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JiaWen Shen · 作品目錄 / Work index</title>
+<meta name="description" content="JiaWen Shen — an index of selected work. Design engineering from 2026 and product design before it, each with a short description and a link to its case study where one exists.">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --border: #e5e7eb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    margin: 0;
+    padding: 40px 24px 80px;
+  }
+  .container { max-width: 980px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { font-size: 32px; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.02em; }
+  .headline { color: var(--fg); font-size: 15px; margin-bottom: 4px; }
+  .location { color: var(--muted); font-size: 14px; }
+  nav.links { margin-top: 14px; font-size: 14px; }
+  nav.links a { color: var(--accent); text-decoration: none; margin-right: 14px; }
+  nav.links a:hover { text-decoration: underline; }
+
+  .tabs { display: flex; gap: 4px; margin-bottom: 28px; border-bottom: 1px solid var(--border); }
+  .tab-btn {
+    background: none; border: none; border-bottom: 2px solid transparent;
+    padding: 10px 18px; font-size: 14px; font-weight: 600; color: var(--muted);
+    cursor: pointer; font-family: inherit;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .lang-panel { display: none; }
+  .lang-panel.active { display: block; }
+
+  .intro { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; margin-bottom: 8px; }
+  .intro p { margin: 0 0 12px; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro .lead { font-size: 15px; }
+
+  h2.section {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin: 40px 0 14px; font-weight: 600;
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 18px 20px; text-decoration: none; color: inherit;
+  }
+  a.card:hover { border-color: var(--accent); }
+  .card .tag { color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
+  .card h3 { font-size: 16px; margin: 0 0 8px; font-weight: 700; line-height: 1.45; }
+  .card p { margin: 0 0 14px; font-size: 14px; color: #333; }
+  .card .cta { margin-top: auto; font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .card .wip { margin-top: auto; font-size: 13px; color: var(--muted); }
+  .card .wip::before {
+    content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--border); margin-right: 7px; vertical-align: 1px;
+  }
+
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>作品目錄 / Work index</h1>
+  <div class="headline">JiaWen Shen · Design Engineering Team Lead</div>
+  <div class="location">Taipei, Taipei City, Taiwan</div>
+  <nav class="links">
+    <a href="portfolio.html">作品集全文 / Full portfolio</a>
+    <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">履歷 / Resume</a>
+    <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">LinkedIn</a>
+    <a href="https://github.com/JiaWen-Shen">GitHub</a>
+    <a href="https://jiawen-shen.github.io/worklog/">Worklog</a>
+  </nav>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" data-lang="zh" role="tab">中文</button>
+  <button class="tab-btn" data-lang="en" role="tab">English</button>
+</div>
+
+<!-- ======================= zh ======================= -->
+<div class="lang-panel active" id="panel-zh">
+<div class="intro">
+  <p class="lead">這一頁把作品集裡提到的每一件作品列成卡片。有單頁的點得進去，看得到截圖與原始檔；還沒整理成單頁的標「整理中」，內容在作品集全文裡都寫了。</p>
+  <p>2026 年的工作是 design engineering，產出以 code 與架構為主。2026 之前是產品設計，產出是規格、流程與介面。</p>
+</div>
+
+<h2 class="section">Design Engineering · 整合工作</h2>
+<div class="grid">
+  <div class="card">
+    <div class="tag">2026-04 – 2026-12 · 跨部門推動、制度建立</div>
+    <h3>設計團隊 AI 轉型的整體推動</h3>
+    <p>把 onboarding、環境健檢與日常支援做成一套，讓採用的門檻降下來。</p>
+    <span class="wip">整理中</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-11 – 2026-12 · 我主導推動的核心專案</div>
+    <h3>Storybook 元件庫 pipeline 的推動與跨部門整合</h3>
+    <p>設計系統從一份 Figma 檔加人工抄樣式，變成一條有產出端、有驗證、有部署的元件供應鏈。</p>
+    <span class="wip">整理中</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-06 – 2026-12 · 本人 244 commits，全 repo 341</div>
+    <h3>設計團隊的 AI 協作層</h3>
+    <p>團隊共用的 skill：每日流程、晨間簡報、squad 同步、成本優化包。</p>
+    <span class="wip">整理中</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-06 – 2026-12</div>
+    <h3>設計與行銷的 AI 內容生產線</h3>
+    <p>需求收斂與跨角色共識：三語偏好調查卡、圖片 OCR 去識別品牌後才進調查、量化與質性整合。</p>
+    <span class="wip">整理中</span>
+  </div>
+  <a class="card" href="work/github-for-designers.html">
+    <div class="tag">2026-04 – 2026-12</div>
+    <h3>設計工作流的文件、教學與遷移</h3>
+    <p>設計師的 AI 與 Git 內訓教材系統，六週一系列，課後留下速查表與對照圖。</p>
+    <span class="cta">看單頁 →</span>
+  </a>
+</div>
+
+<h2 class="section">Design Engineering · 執行工作</h2>
+<div class="grid">
+  <div class="card">
+    <div class="tag">2026-09 – 2026-12</div>
+    <h3>設計系統分發架構</h3>
+    <p>從反覆診斷樣式飄移，到重新定義問題：資料模型設計得好，分發機制沒有，所以人變成了 transport。</p>
+    <span class="wip">整理中</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-05 – 2026-11 · 雙 runtime</div>
+    <h3>設計師完稿交付 skill</h3>
+    <p>交付走 repo 既有的規則與檢查，不自建 gate；改到畫面的 PR 會自動通知設計團隊。</p>
+    <span class="wip">整理中</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-08 · 116 commits、20 多個 PR</div>
+    <h3>企業 AI 存取管理 plugin</h3>
+    <p>單一入口的問答流程、token-only 憑證流程、兩套終端 launcher、環境重置精靈。</p>
+    <span class="wip">整理中</span>
+  </div>
+  <a class="card" href="work/ai-env-healthcheck.html">
+    <div class="tag">2026-07 · macOS 與 Windows</div>
+    <h3>AI 環境健檢工具與 8 場訪談</h3>
+    <p>雙擊就能跑的檢測腳本，只讀不寫、不碰憑證，加上 8 場逐人訪談。</p>
+    <span class="cta">看單頁 →</span>
+  </a>
+  <a class="card" href="work/skill-telemetry.html">
+    <div class="tag">2026-06 · 提案、設計與實作</div>
+    <h3>Skill 用量 telemetry</h3>
+    <p>每次共用 skill 被呼叫就記一筆，每週一產出使用率報表，被量測的人不必多做任何事。</p>
+    <span class="cta">看單頁 →</span>
+  </a>
+  <div class="card">
+    <div class="tag">2026-11 – 2026-12 · 以 UED 身分從設計做到可上版</div>
+    <h3>遠端批次韌體回滾</h3>
+    <p>雲端主控台上的批次操作：選版本、驗證裝置清單、打字確認才建立工作，難的是每個可能出錯的時刻要說清楚。</p>
+    <span class="wip">整理中</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-07</div>
+    <h3>評估驅動的設計收斂 pipeline</h3>
+    <p>從品牌 moodboard 的 2×2 分佈，做到三語 14 卡的 swipe survey web app。</p>
+    <span class="wip">整理中</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-06 – 2026-10 · 個人客戶專案</div>
+    <h3>客戶語音複製產品化</h3>
+    <p>研究 AI 為何難以模仿特定人的寫作聲音，收斂成 voice profile 到平台改寫的兩階段方法論。</p>
+    <span class="wip">整理中</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-12 · 研究與方法</div>
+    <h3>把一個人的寫作風格拆成可執行的規則</h3>
+    <p>把風格判準寫成可以被 agent 執行的規則，而不是停在形容詞。</p>
+    <span class="wip">整理中</span>
+  </div>
+  <div class="card">
+    <div class="tag">獨立完成</div>
+    <h3>個人專案</h3>
+    <p>holylot.app：非營利解籤網站，設計、前端、後端、營運全部自己來，含一次資安盤點與邊緣快取優化。</p>
+    <span class="wip">整理中</span>
+  </div>
+</div>
+
+<h2 class="section">2026 之前 · 產品設計</h2>
+<div class="grid">
+  <div class="card">
+    <div class="tag">2024-06 – 2024-07 · Windows 桌面端 · 單一設計者</div>
+    <h3>Trend Micro Deepfake Inspector</h3>
+    <p>免費、獨立的視訊換臉偵測工具，短期內推出，後來以 Beta 對外發行。規格、user flow、UI 與文案協調都是我做的。</p>
+    <span class="wip">整理中</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026 · 問題定義、資訊架構、user flow、設計提案</div>
+    <h3>大型零售通路商的軟體下載頁改版</h3>
+    <p>頁面視覺與競品相近但啟用率更差，所以問題不在美觀，在流程。</p>
+    <span class="wip">整理中</span>
+  </div>
+</div>
+</div>
+
+<!-- ======================= en ======================= -->
+<div class="lang-panel" id="panel-en">
+<div class="intro">
+  <p class="lead">This page lists every piece of work the portfolio names, one card each. Where a case study exists the card opens it, with screenshots and a link to the source. The rest are marked "writing it up", and the portfolio already covers them in full.</p>
+  <p>The 2026 work is design engineering, and what it produces is code and architecture. Before 2026 it is product design, and what it produces is specs, flows and interfaces.</p>
+</div>
+
+<h2 class="section">Design engineering · integration work</h2>
+<div class="grid">
+  <div class="card">
+    <div class="tag">2026-04 – 2026-12 · cross-team driving, process and policy</div>
+    <h3>Driving the design team's AI transition</h3>
+    <p>Onboarding, environment health checks and daily support built as one package, so adopting it costs less.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-11 – 2026-12 · the core project I drove</div>
+    <h3>Driving the Storybook component library pipeline across teams</h3>
+    <p>The design system went from one Figma file plus hand-copied styles to a component supply chain with a producer side, verification and deployment.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-06 – 2026-12 · 244 commits by me, 341 in the repository</div>
+    <h3>The design team's AI collaboration layer</h3>
+    <p>Shared team skills: the daily workflow, a morning briefing, squad sync, and a cost optimization pack.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-06 – 2026-12</div>
+    <h3>An AI content pipeline between design and marketing</h3>
+    <p>Requirements convergence and cross-role consensus: trilingual preference cards, images de-identified by OCR before the survey, and quantitative and qualitative findings read together.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+  <a class="card" href="work/github-for-designers.html">
+    <div class="tag">2026-04 – 2026-12</div>
+    <h3>Documentation, teaching and migration for the design workflow</h3>
+    <p>An internal training system for designers on AI and Git: six weeks of sessions, leaving a cheat sheet and a comparison diagram behind.</p>
+    <span class="cta">Open the case study →</span>
+  </a>
+</div>
+
+<h2 class="section">Design engineering · hands-on work</h2>
+<div class="grid">
+  <div class="card">
+    <div class="tag">2026-09 – 2026-12</div>
+    <h3>Design system distribution architecture</h3>
+    <p>This started from repeatedly diagnosing style drift and ended in a different problem statement: the data model was well designed, the distribution mechanism was not, so people had become the transport.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-05 – 2026-11 · two runtimes</div>
+    <h3>The delivery skill for designers</h3>
+    <p>Delivery runs on the repository's existing rules and checks rather than a gate of its own, and a pull request that changes a screen notifies the design team.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-08 · 116 commits, over 20 pull requests</div>
+    <h3>Enterprise AI access management plugin</h3>
+    <p>A single question-and-answer entry point, a token-only credential flow, two terminal launchers, and an environment reset wizard.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+  <a class="card" href="work/ai-env-healthcheck.html">
+    <div class="tag">2026-07 · macOS and Windows</div>
+    <h3>An AI environment health check tool and 8 interviews</h3>
+    <p>A double-clickable check that reads and never writes and never touches credentials, run alongside 8 interviews, one person at a time.</p>
+    <span class="cta">Open the case study →</span>
+  </a>
+  <a class="card" href="work/skill-telemetry.html">
+    <div class="tag">2026-06 · proposal, design and implementation</div>
+    <h3>Skill usage telemetry</h3>
+    <p>Every call to a shared skill is counted and a usage report comes out each Monday, with nothing extra for the measured person to do.</p>
+    <span class="cta">Open the case study →</span>
+  </a>
+  <div class="card">
+    <div class="tag">2026-11 – 2026-12 · from design to shippable, as a UED</div>
+    <h3>Remote batch firmware rollback</h3>
+    <p>A batch operation in a cloud console: pick a version, verify the device list, and type a confirmation before the job is created. The hard part is saying what happened at each point where it can go wrong.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-07</div>
+    <h3>An evaluation-driven design convergence pipeline</h3>
+    <p>From a 2 by 2 distribution of brand moodboards to a trilingual 14-card swipe survey web app.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-06 – 2026-10 · personal client project</div>
+    <h3>Productizing client voice replication</h3>
+    <p>Researched why AI struggles to imitate one person's writing voice, and converged on a two-stage method: a voice profile, then platform rewriting.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026-12 · research and method</div>
+    <h3>Turning one person's writing style into executable rules</h3>
+    <p>Style judgements written as rules an agent can execute, instead of stopping at adjectives.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+  <div class="card">
+    <div class="tag">Built alone</div>
+    <h3>Personal projects</h3>
+    <p>holylot.app: a non-profit fortune-stick interpretation site covering design, front end, back end and operations, including a security review and edge caching work.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+</div>
+
+<h2 class="section">Before 2026 · product design</h2>
+<div class="grid">
+  <div class="card">
+    <div class="tag">2024-06 – 2024-07 · Windows desktop · sole designer</div>
+    <h3>Trend Micro Deepfake Inspector</h3>
+    <p>A free standalone tool that detects face swapping in a video call, built on a short timeline and released as a beta. The spec, user flow, UI and copy coordination were mine.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+  <div class="card">
+    <div class="tag">2026 · problem definition, information architecture, user flow, design proposal</div>
+    <h3>Redesigning a software download page for a large retailer</h3>
+    <p>The page looked much like its competitors but activated far fewer customers, so the problem was the flow rather than the look.</p>
+    <span class="wip">Writing it up</span>
+  </div>
+</div>
+</div>
+
+<footer>
+  這一頁是目錄，每件作品的完整敘述在<a href="portfolio.html">作品集全文</a>。標「整理中」的還沒有單頁，內容先看全文。
+  <br>This page is an index. The full account of each piece is in the <a href="portfolio.html">portfolio</a>. The ones marked "writing it up" have no case study yet, so read the portfolio for those.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.tab-btn');
+  var LANGS = { zh: 'zh-TW', en: 'en' };
+  function setLang(lang) {
+    if (!LANGS[lang]) { lang = 'zh'; }
+    btns.forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lang); });
+    document.querySelectorAll('.lang-panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + lang);
+    });
+    document.documentElement.lang = LANGS[lang];
+    try { localStorage.setItem('resume-lang', lang); } catch (e) {}
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+  var saved;
+  try { saved = localStorage.getItem('resume-lang'); } catch (e) {}
+  setLang(saved || 'zh');
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill 用量 telemetry · JiaWen Shen</title>
+<meta name="description" content="A PreToolUse hook that counts shared skill usage for a design team, with a weekly report, zero action from the people measured, and a stated data schema.">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --border: #e5e7eb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    margin: 0;
+    padding: 40px 24px 80px;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { font-size: 32px; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.02em; }
+  .headline { color: var(--fg); font-size: 15px; margin-bottom: 4px; }
+  .location { color: var(--muted); font-size: 14px; }
+  nav.links { margin-top: 14px; font-size: 14px; }
+  nav.links a { color: var(--accent); text-decoration: none; margin-right: 14px; }
+  nav.links a:hover { text-decoration: underline; }
+
+  .tabs { display: flex; gap: 4px; margin-bottom: 28px; border-bottom: 1px solid var(--border); }
+  .tab-btn {
+    background: none; border: none; border-bottom: 2px solid transparent;
+    padding: 10px 18px; font-size: 14px; font-weight: 600; color: var(--muted);
+    cursor: pointer; font-family: inherit;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .lang-panel { display: none; }
+  .lang-panel.active { display: block; }
+
+  h2.section {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin: 44px 0 14px; font-weight: 600;
+  }
+  .block { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; margin-bottom: 12px; }
+  .block h3 { font-size: 18px; margin: 0 0 2px; font-weight: 700; }
+  .block h4 { font-size: 15px; margin: 18px 0 6px; font-weight: 600; }
+  .block h4:first-of-type { margin-top: 10px; }
+  .block .tag { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .block > p { margin: 0 0 10px; }
+  .block ul, .block ol { margin: 0 0 10px; padding-left: 20px; }
+  .block li { margin-bottom: 4px; }
+  .lead { font-size: 15px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  td code { font-size: 13px; }
+
+  figure { margin: 0 0 16px; }
+  figure img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--border); border-radius: 6px; background: #fff;
+  }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .note { color: var(--muted); font-size: 13px; border-left: 2px solid var(--border); padding-left: 12px; margin: 0 0 12px; }
+  .srclinks { font-size: 14px; margin: 0 0 10px; }
+  .srclinks a { color: var(--accent); text-decoration: none; margin-right: 14px; }
+  .srclinks a:hover { text-decoration: underline; }
+
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Skill 用量 telemetry / Skill usage telemetry</h1>
+  <div class="headline">JiaWen Shen · Design Engineering Team Lead</div>
+  <div class="location">提案、設計與實作 · 2026-06</div>
+  <nav class="links">
+    <a href="../index.html">← 作品目錄 / Index</a>
+    <a href="../portfolio.html">作品集全文 / Portfolio</a>
+    <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">履歷 / Resume</a>
+    <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">LinkedIn</a>
+    <a href="https://github.com/JiaWen-Shen">GitHub</a>
+    <a href="https://jiawen-shen.github.io/worklog/">Worklog</a>
+  </nav>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" data-lang="zh" role="tab">中文</button>
+  <button class="tab-btn" data-lang="en" role="tab">English</button>
+</div>
+
+<!-- ======================= zh ======================= -->
+<div class="lang-panel active" id="panel-zh">
+
+<div class="block">
+  <h3>Skill 用量 telemetry：先知道有沒有人用，再談要不要留</h3>
+  <div class="tag">提案、設計與實作 · 2026-06 · 設計團隊共用環境</div>
+  <p class="lead">團隊共用的 skill 一路長到幾十個之後，沒有人知道哪些真的有人用。沒有數字就只能憑感覺決定要維護哪一個、要砍哪一個，而且 skill 本身會吃 context budget，留著不用的那些是有代價的。這份提案要解決的就是這件事。</p>
+  <div class="srclinks">
+    <a href="https://github.com/JiaWen-Shen/design-engineering/tree/main/skill-telemetry">GitHub 原始檔</a>
+    <a href="https://jiawen-shen.github.io/design-engineering/skill-telemetry/index.html">開啟提案頁</a>
+  </div>
+</div>
+
+<h2 class="section">提案本身</h2>
+<div class="block">
+  <figure>
+    <img src="img/skill-telemetry.jpg" alt="提案頁封面：幫團隊 skill 裝上計數器">
+    <figcaption>提案頁的封面。這份是給 Ops 看的版本，九頁，解釋收什麼、怎麼收、被追蹤的人要做什麼。</figcaption>
+  </figure>
+  <p>做法是一個 <code>PreToolUse</code> hook：攔截 skill 呼叫，比對共用環境裡的 skill 清單，命中就 append 一行。每週一早上自動產出一份使用率報表，列出每個 skill 被呼叫幾次、幾個人用、誰用得最多，以及哪些是完全沒人碰的冷門 skill。</p>
+  <p>allowlist 是動態讀取 skill 目錄本身，所以團隊新增 skill 不需要改 hook，新的自動納入追蹤。</p>
+</div>
+
+<h2 class="section">兩個設計上的堅持</h2>
+<div class="block">
+  <h4>被追蹤的人要做的事：零</h4>
+  <p>hook 跟著共用 repo 一起發，設計師下一次 pull 就自動到位，不必 clone 額外的 repo，不必敲任何指令，也不必記得開啟什麼。只要量測需要被量測的人多做一個動作，那個動作遲早會被跳過，收到的數字也就不能用了。</p>
+  <h4>收什麼要寫在明面上</h4>
+  <p>提案頁有一頁專門列出記錄的每一個欄位，以及資料存在哪裡、誰看得到。這不是附錄，是提案的一部分，因為要同事接受被記錄，前提是他們看得到記錄的是什麼。</p>
+</div>
+
+<h2 class="section">這件事放在哪一層</h2>
+<div class="block">
+  <p>這是 AI 設計環境那一層的可觀測性。同一層還有一個 skill 體積的 lint，當 context budget 的 guardrail：skill 寫太肥會擠掉其他東西，而這件事在出事之前看不出來，所以要有一道機械的防線。</p>
+  <p class="note">公開副本說明：提案頁上的數字是提案當時的示意值，不是實際量測結果，人名是 placeholder。原始提案頁的聯絡 email 與內部 repo 連結已移除。</p>
+</div>
+
+</div>
+
+<!-- ======================= en ======================= -->
+<div class="lang-panel" id="panel-en">
+
+<div class="block">
+  <h3>Skill usage telemetry: find out whether anyone uses it before arguing about keeping it</h3>
+  <div class="tag">Proposal, design and implementation · June 2026 · the design team's shared environment</div>
+  <p class="lead">Once the team's shared skills had grown into the dozens, nobody knew which ones were actually being used. Without numbers, deciding what to maintain and what to drop is a matter of feel, and skills are not free: they spend context budget, so the unused ones cost something. That is what this proposal set out to fix.</p>
+  <div class="srclinks">
+    <a href="https://github.com/JiaWen-Shen/design-engineering/tree/main/skill-telemetry">Source on GitHub</a>
+    <a href="https://jiawen-shen.github.io/design-engineering/skill-telemetry/index.html">Open the proposal</a>
+  </div>
+</div>
+
+<h2 class="section">The proposal</h2>
+<div class="block">
+  <figure>
+    <img src="img/skill-telemetry.jpg" alt="The proposal cover: put a counter on the team's skills">
+    <figcaption>The cover of the proposal. This is the version written for Ops: nine pages covering what is collected, how, and what the people being measured have to do.</figcaption>
+  </figure>
+  <p>It works as a <code>PreToolUse</code> hook. The hook catches a skill call, checks it against the list of skills in the shared environment, and appends a line when it matches. Early every Monday a usage report is generated: how often each skill was called, how many people called it, who called it most, and which skills nobody touched at all.</p>
+  <p>The allowlist is read from the skills directory itself, so adding a skill to the team environment needs no change to the hook. New skills are tracked from the moment they land.</p>
+</div>
+
+<h2 class="section">Two things the design holds to</h2>
+<div class="block">
+  <h4>What the measured person has to do: nothing</h4>
+  <p>The hook ships with the shared repository, so it arrives on a designer's next pull. There is no extra repository to clone, no command to type and nothing to remember to switch on. If measuring costs the measured person one extra action, that action gets skipped sooner or later, and then the numbers are not usable.</p>
+  <h4>What is collected is stated in the open</h4>
+  <p>One page of the proposal lists every field that is recorded, where the data is kept and who can read it. It is not an appendix, it is part of the proposal, because colleagues can only agree to being recorded when they can see what is recorded.</p>
+</div>
+
+<h2 class="section">Where this sits</h2>
+<div class="block">
+  <p>This is the observability piece of the AI design environment layer. The same layer carries a lint on skill size as a context budget guardrail, because a bloated skill crowds other things out and nothing shows that until something breaks, so the defence has to be mechanical.</p>
+  <p class="note">About the public copy: the numbers on the proposal page are illustrative figures from the time of the proposal rather than measured results, and the names are placeholders. The contact email address and the internal repository link were removed from the original page.</p>
+</div>
+
+</div>
+
+<footer>
+  本頁的截圖取自我自己的檔案，原始檔的公開副本放在 <a href="https://github.com/JiaWen-Shen/design-engineering">design-engineering</a>，發佈前已移除雇主基礎設施位址、內部計畫與 repo 名稱、同事姓名。作品集見<a href="../portfolio.html">這裡</a>。
+  <br>The screenshots come from my own files. Public copies of the originals live in <a href="https://github.com/JiaWen-Shen/design-engineering">design-engineering</a>, with employer infrastructure, internal program and repository names and colleague names removed before publication. The portfolio is <a href="../portfolio.html">here</a>.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.tab-btn');
+  var LANGS = { zh: 'zh-TW', en: 'en' };
+  function setLang(lang) {
+    if (!LANGS[lang]) { lang = 'zh'; }
+    btns.forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lang); });
+    document.querySelectorAll('.lang-panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + lang);
+    });
+    document.documentElement.lang = LANGS[lang];
+    try { localStorage.setItem('resume-lang', lang); } catch (e) {}
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+  var saved;
+  try { saved = localStorage.getItem('resume-lang'); } catch (e) {}
+  setLang(saved || 'zh');
+})();
+</script>
+
+</body>
+</html>

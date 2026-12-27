@@ -1,9 +1,18 @@
 # design-engineering
 
-Public, de-identified samples of design engineering work by JiaWen Shen, kept here so the
-[portfolio](https://jiawen-shen.github.io/portfolio.html) can link to something real.
+JiaWen Shen's portfolio, and de-identified copies of the work it describes.
 
-| Folder | What it is |
+GitHub Pages serves this repository at <https://jiawen-shen.github.io/design-engineering/>,
+which is the card index readers land on. The pages come from a private authoring
+repository and are copied here by its `publish.sh`, so edit them there rather than here.
+
+| Page | What it is |
+|---|---|
+| [`index.html`](index.html) | The card index of every work, bilingual. The landing page. |
+| [`portfolio.html`](portfolio.html) | The portfolio in full, bilingual. |
+| [`work/`](work/) | One case study page per work, with screenshots. |
+
+| Folder | The work itself |
 |---|---|
 | [`github-for-designers/`](github-for-designers/) | A six-week GitHub and AI agent course for product designers: slide pages, a Git cheat sheet, and a Figma-to-Git mental model diagram. |
 | [`ai-env-healthcheck/`](ai-env-healthcheck/) | A double-clickable environment health check for macOS and Windows, with the interview form and the regression tests that go with it. |

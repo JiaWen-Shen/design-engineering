@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub 操作教學：給 UI 設計師的六週課 · JiaWen Shen</title>
+<meta name="description" content="A six-week GitHub and AI agent course for product designers: Figma as the bridge, a cheat sheet organised by where you are stuck, and bilingual decks.">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --border: #e5e7eb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    margin: 0;
+    padding: 40px 24px 80px;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { font-size: 32px; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.02em; }
+  .headline { color: var(--fg); font-size: 15px; margin-bottom: 4px; }
+  .location { color: var(--muted); font-size: 14px; }
+  nav.links { margin-top: 14px; font-size: 14px; }
+  nav.links a { color: var(--accent); text-decoration: none; margin-right: 14px; }
+  nav.links a:hover { text-decoration: underline; }
+
+  .tabs { display: flex; gap: 4px; margin-bottom: 28px; border-bottom: 1px solid var(--border); }
+  .tab-btn {
+    background: none; border: none; border-bottom: 2px solid transparent;
+    padding: 10px 18px; font-size: 14px; font-weight: 600; color: var(--muted);
+    cursor: pointer; font-family: inherit;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .lang-panel { display: none; }
+  .lang-panel.active { display: block; }
+
+  h2.section {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin: 44px 0 14px; font-weight: 600;
+  }
+  .block { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; margin-bottom: 12px; }
+  .block h3 { font-size: 18px; margin: 0 0 2px; font-weight: 700; }
+  .block h4 { font-size: 15px; margin: 18px 0 6px; font-weight: 600; }
+  .block h4:first-of-type { margin-top: 10px; }
+  .block .tag { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .block > p { margin: 0 0 10px; }
+  .block ul, .block ol { margin: 0 0 10px; padding-left: 20px; }
+  .block li { margin-bottom: 4px; }
+  .lead { font-size: 15px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  td code { font-size: 13px; }
+
+  figure { margin: 0 0 16px; }
+  figure img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--border); border-radius: 6px; background: #fff;
+  }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .note { color: var(--muted); font-size: 13px; border-left: 2px solid var(--border); padding-left: 12px; margin: 0 0 12px; }
+  .srclinks { font-size: 14px; margin: 0 0 10px; }
+  .srclinks a { color: var(--accent); text-decoration: none; margin-right: 14px; }
+  .srclinks a:hover { text-decoration: underline; }
+
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>GitHub 操作教學 / GitHub for designers</h1>
+  <div class="headline">JiaWen Shen · Design Engineering Team Lead</div>
+  <div class="location">六週課程 · 教材設計與授課 · 2026-04 → 2026-06</div>
+  <nav class="links">
+    <a href="../index.html">← 作品目錄 / Index</a>
+    <a href="../portfolio.html">作品集全文 / Portfolio</a>
+    <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">履歷 / Resume</a>
+    <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">LinkedIn</a>
+    <a href="https://github.com/JiaWen-Shen">GitHub</a>
+    <a href="https://jiawen-shen.github.io/worklog/">Worklog</a>
+  </nav>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" data-lang="zh" role="tab">中文</button>
+  <button class="tab-btn" data-lang="en" role="tab">English</button>
+</div>
+
+<!-- ======================= zh ======================= -->
+<div class="lang-panel active" id="panel-zh">
+
+<div class="block">
+  <h3>GitHub 操作教學：給 UI 設計師的六週課</h3>
+  <div class="tag">教材設計與授課 · 2026-04 至 2026-06 · 每週一場，對象是 UI 設計師</div>
+  <p class="lead">設計師要進 PR 流程，第一關不是指令記不記得住，是沒有一套可以對照的心智模型。所以這套課不從 <code>git add</code> 講起，而是從設計師每天都在用的 Figma 講起，把兩邊的協作模型並排放，再談指令。</p>
+  <div class="srclinks">
+    <a href="https://github.com/JiaWen-Shen/design-engineering/tree/main/github-for-designers">GitHub 原始檔</a>
+    <a href="https://jiawen-shen.github.io/design-engineering/github-for-designers/figma-vs-git.html">開啟 Figma vs Git 圖解</a>
+    <a href="https://jiawen-shen.github.io/design-engineering/github-for-designers/git-cheat-sheet.html">開啟 Git 速查表</a>
+    <a href="https://jiawen-shen.github.io/design-engineering/github-for-designers/week5-driving-your-agent.html">開啟 Week 5 簡報</a>
+  </div>
+</div>
+
+<h2 class="section">起點：拿 Figma 當橋樑</h2>
+<div class="block">
+  <figure>
+    <img src="img/figma-vs-git.jpg" alt="並排圖解：Figma 所有人編輯同一份雲端檔案，Git 每個人有自己的副本，改完再合併">
+    <figcaption>第一週的開場圖。左邊是設計師已經會的，右邊是要學的，兩邊的差別只有一句話：一份雲端檔 vs 每人一份副本。</figcaption>
+  </figure>
+  <p>Figma 的哲學是即時、自動、所見即所得；Git 的哲學是刻意、手動、你來決定。什麼時候存、存什麼、什麼時候讓別人看到、怎麼合併，四件事都是人決定的。整套課的其他內容都掛在這個對照上。</p>
+  <table>
+    <tr><th></th><th>Figma</th><th>Git</th></tr>
+    <tr><td>同步</td><td>瀏覽器與雲端自動即時</td><td>本機與 GitHub，手動 pull／push</td></tr>
+    <tr><td>協作</td><td>多人同時編輯同一份</td><td>每人一份副本，改完再合併</td></tr>
+    <tr><td>可見性</td><td>改動即可見</td><td>你決定什麼時候讓別人看到</td></tr>
+    <tr><td>衝突</td><td>系統自動合併，衝突不可見</td><td>需要手動選擇保留哪一邊</td></tr>
+    <tr><td>平行工作</td><td>Figma Branch 是付費功能</td><td>Branch 免費，而且是核心流程</td></tr>
+  </table>
+</div>
+
+<h2 class="section">六週走到哪裡</h2>
+<div class="block">
+  <table>
+    <tr><th>Week</th><th>主題</th><th>涵蓋</th></tr>
+    <tr><td>1</td><td>為什麼設計師要學 Git</td><td>與 Figma 的協作模型對照、核心觀念轉換</td></tr>
+    <tr><td>2</td><td>Git 的基本架構</td><td>Git 與 GitHub 的差別、三個空間、本機與遠端</td></tr>
+    <tr><td>3</td><td>常見名詞解惑</td><td>commit 與 push、branch 與 fork、什麼時候用哪個</td></tr>
+    <tr><td>4</td><td>用 AI 操作 Git</td><td>自然語言轉指令、安全機制、避免 push 錯路徑</td></tr>
+    <tr><td>5</td><td>讓 AI 讀對規範</td><td>CLAUDE.md 與 memory 的優先順序與限制、設計交付標注</td></tr>
+    <tr><td>6</td><td>帶著走的設定</td><td>跨 repo 四層架構、跨裝置同步、錯誤恢復</td></tr>
+  </table>
+  <p>後期幾份簡報中英雙語並陳，每張投影片的英文不是翻譯附註，是同一句話的另一個版本，所以不讀中文的同事也可以單看英文那條線上完整一堂課。</p>
+  <figure>
+    <img src="img/week5-cover.jpg" alt="Week 5 簡報封面，左側是整堂課 23 張投影片的目錄">
+    <figcaption>Week 5「駕馭你的 Agent，並持續合作」。左欄是全堂目錄，簡報本身是單一 HTML 檔，點左右切頁、按 F 全螢幕、按 P 列印。</figcaption>
+  </figure>
+</div>
+
+<h2 class="section">課後留下來的東西：一張速查表</h2>
+<div class="block">
+  <p>上完課會忘記，忘記的時候要有東西可以查。所以課程結束時留下一張速查表，它的組織方式不是按指令分類，而是按「你現在卡在哪裡」分類。</p>
+  <figure>
+    <img src="img/git-cheat-sheet.jpg" alt="Git 速查表：上半是三個狀態的對照，下半是場景與該對 agent 說的話">
+    <figcaption>速查表第一頁。上半部是三個狀態，每個狀態都標了「同事看得到嗎」；下半部是場景對照表，左邊是你想做的事，右邊是該對 agent 說的那句話。</figcaption>
+  </figure>
+  <p>三個狀態是整張表的骨架：改了還沒 commit、commit 了還沒 push、push 了。設計師不需要先懂 index 或 HEAD，只要能回答「我現在在 A、B 還是 C」，就能自己判斷下一步，也能跟 agent 講清楚。每個狀態旁邊都標了在 VS Code 介面的哪裡看得到，所以是看得到的東西，不是背下來的狀態。</p>
+  <p>右欄「該對 Agent 說」寫的是整句話，不是指令。這是刻意的：課程的目標不是讓設計師變成會下指令的人，是讓他們能安全地把事情交代給 agent，然後看懂結果。</p>
+</div>
+
+<h2 class="section">這套東西後來怎麼用</h2>
+<div class="block">
+  <ul>
+    <li>這六週是設計團隊導入 AI 工作流的第一步。先教育訓練，再給工具，因為設計師要先有基本的 AI agent 知識、基本的軟體工程知識，以及理解 GitHub 怎麼運作，之後才是共用的知識庫與規則。</li>
+    <li>速查表與 Figma 對照圖留在團隊的共用環境裡，課後想查的時候還找得到。</li>
+    <li>Week 7 規劃過但還沒開：subagent 與 agent 的工作分派，哪些該委派、哪些自己做。</li>
+  </ul>
+  <p class="note">公開副本說明：原始教材裡有兩張截圖沒有一起公開，一張是尚未發行的產品畫面，一張是我自己機器的 Finder 畫面。公開版在原位置留了一行說明。簡報中的內部 repo 名稱與同事姓名也換成了通用名稱。</p>
+</div>
+
+</div>
+
+<!-- ======================= en ======================= -->
+<div class="lang-panel" id="panel-en">
+
+<div class="block">
+  <h3>GitHub for designers: a six-week course</h3>
+  <div class="tag">Course design and teaching · April to June 2026 · one session a week, for UI designers</div>
+  <p class="lead">When designers join a pull request workflow, the first obstacle is not remembering commands. It is that they have no mental model to map the commands onto. So this course does not start at <code>git add</code>. It starts at Figma, which designers use every day, puts the two collaboration models side by side, and only then talks about commands.</p>
+  <div class="srclinks">
+    <a href="https://github.com/JiaWen-Shen/design-engineering/tree/main/github-for-designers">Source on GitHub</a>
+    <a href="https://jiawen-shen.github.io/design-engineering/github-for-designers/figma-vs-git.html">Open the Figma vs Git diagram</a>
+    <a href="https://jiawen-shen.github.io/design-engineering/github-for-designers/git-cheat-sheet.html">Open the Git cheat sheet</a>
+    <a href="https://jiawen-shen.github.io/design-engineering/github-for-designers/week5-driving-your-agent.html">Open the Week 5 deck</a>
+  </div>
+</div>
+
+<h2 class="section">The starting point: Figma as the bridge</h2>
+<div class="block">
+  <figure>
+    <img src="img/figma-vs-git.jpg" alt="Side by side diagram: in Figma everyone edits one cloud file, in Git everyone has their own copy and merges afterwards">
+    <figcaption>The opening diagram of week one. On the left is what designers already know, on the right is what they are about to learn, and the difference fits in one sentence: one cloud file, or one copy each.</figcaption>
+  </figure>
+  <p>Figma is instant, automatic and what you see is what you get. Git is deliberate and manual, and you decide. When to save, what to save, when other people get to see it, and how to merge are all human decisions. Everything else in the course hangs off that comparison.</p>
+  <table>
+    <tr><th></th><th>Figma</th><th>Git</th></tr>
+    <tr><td>Sync</td><td>Browser and cloud, instant and automatic</td><td>Your machine and GitHub, by hand with pull and push</td></tr>
+    <tr><td>Collaboration</td><td>Many people edit one file at once</td><td>Everyone has a copy and merges afterwards</td></tr>
+    <tr><td>Visibility</td><td>A change is visible as you make it</td><td>You decide when other people see it</td></tr>
+    <tr><td>Conflicts</td><td>Merged by the system, never shown</td><td>You pick which side to keep</td></tr>
+    <tr><td>Parallel work</td><td>Figma Branch is a paid feature</td><td>Branches are free and central to the workflow</td></tr>
+  </table>
+</div>
+
+<h2 class="section">Where the six weeks go</h2>
+<div class="block">
+  <table>
+    <tr><th>Week</th><th>Topic</th><th>Coverage</th></tr>
+    <tr><td>1</td><td>Why designers learn Git</td><td>The collaboration model next to Figma's, and the shift in mindset</td></tr>
+    <tr><td>2</td><td>Git architecture</td><td>Git against GitHub, the three spaces, local against remote</td></tr>
+    <tr><td>3</td><td>The vocabulary</td><td>Commit against push, branch against fork, and when to reach for which</td></tr>
+    <tr><td>4</td><td>Driving Git with AI</td><td>Natural language into commands, the safety mechanisms, not pushing to the wrong place</td></tr>
+    <tr><td>5</td><td>Feeding the agent the right rules</td><td>How CLAUDE.md and memory rank and where they stop, plus design delivery notes</td></tr>
+    <tr><td>6</td><td>Configuration you can carry</td><td>The four-layer repository picture, cross-device sync, and recovering from mistakes</td></tr>
+  </table>
+  <p>The later decks carry Chinese and English together, and the English on each slide is a second version of the same sentence rather than a footnote, so a colleague who does not read Chinese can follow the English line through a whole session.</p>
+  <figure>
+    <img src="img/week5-cover.jpg" alt="The Week 5 cover slide, with the full 23-slide agenda down the left side">
+    <figcaption>Week 5, "Master your agent and keep collaborating". The left column is the agenda for the session. Each deck is a single HTML file: click left or right to move, F for full screen, P to print.</figcaption>
+  </figure>
+</div>
+
+<h2 class="section">What the course leaves behind: one cheat sheet</h2>
+<div class="block">
+  <p>People forget what they heard in a session, and when they forget they need something to look at. So the course ends with a cheat sheet that is organised by where you are stuck, not by which command does what.</p>
+  <figure>
+    <img src="img/git-cheat-sheet.jpg" alt="The Git cheat sheet: three states across the top, and a scenario table underneath">
+    <figcaption>The first page. Across the top are the three states, each marked with whether teammates can see your work yet. Underneath is the scenario table: on the left what you want to do, on the right the sentence to say to the agent.</figcaption>
+  </figure>
+  <p>The three states carry the whole sheet: edited but not committed, committed but not pushed, and pushed. A designer does not need to understand the index or HEAD first. If they can answer whether they are in A, B or C, they can work out the next step and describe it to the agent. Each state says where to see it in the VS Code window, so it is something they can look at rather than something they memorise.</p>
+  <p>The right column holds whole sentences rather than commands, and that is deliberate. The goal is not to turn designers into people who type Git commands. It is to let them hand work to an agent safely and read what comes back.</p>
+</div>
+
+<h2 class="section">What happened to it afterwards</h2>
+<div class="block">
+  <ul>
+    <li>These six weeks were the first step of the design team's move to an AI workflow. Training came first and tools came second, because designers needed a working grasp of AI agents, of basic software engineering and of how GitHub works before the shared knowledge base and the shared rules would mean anything.</li>
+    <li>The cheat sheet and the Figma comparison stayed in the team's shared environment, so they are still there to look at after the session.</li>
+    <li>Week 7 is planned but has not run yet: which work to hand to a subagent and which to keep.</li>
+  </ul>
+  <p class="note">About the public copy: two screenshots from the original material are not published here. One showed an unreleased product screen and the other showed the Finder window on my own machine. The public copy leaves a line in each place saying so. Internal repository names and colleague names in the decks were replaced with generic ones.</p>
+</div>
+
+</div>
+
+<footer>
+  本頁的截圖取自我自己的檔案，原始檔的公開副本放在 <a href="https://github.com/JiaWen-Shen/design-engineering">design-engineering</a>，發佈前已移除雇主基礎設施位址、內部計畫與 repo 名稱、同事姓名。作品集見<a href="../portfolio.html">這裡</a>。
+  <br>The screenshots come from my own files. Public copies of the originals live in <a href="https://github.com/JiaWen-Shen/design-engineering">design-engineering</a>, with employer infrastructure, internal program and repository names and colleague names removed before publication. The portfolio is <a href="../portfolio.html">here</a>.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.tab-btn');
+  var LANGS = { zh: 'zh-TW', en: 'en' };
+  function setLang(lang) {
+    if (!LANGS[lang]) { lang = 'zh'; }
+    btns.forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lang); });
+    document.querySelectorAll('.lang-panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + lang);
+    });
+    document.documentElement.lang = LANGS[lang];
+    try { localStorage.setItem('resume-lang', lang); } catch (e) {}
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+  var saved;
+  try { saved = localStorage.getItem('resume-lang'); } catch (e) {}
+  setLang(saved || 'zh');
+})();
+</script>
+
+</body>
+</html>

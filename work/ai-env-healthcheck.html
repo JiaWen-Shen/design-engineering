@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 環境健檢工具與 8 場訪談 · JiaWen Shen</title>
+<meta name="description" content="A double-clickable AI environment health check for macOS and Windows, with an interview form, regression tests on both platforms, and 8 recorded interviews.">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --border: #e5e7eb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    margin: 0;
+    padding: 40px 24px 80px;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { font-size: 32px; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.02em; }
+  .headline { color: var(--fg); font-size: 15px; margin-bottom: 4px; }
+  .location { color: var(--muted); font-size: 14px; }
+  nav.links { margin-top: 14px; font-size: 14px; }
+  nav.links a { color: var(--accent); text-decoration: none; margin-right: 14px; }
+  nav.links a:hover { text-decoration: underline; }
+
+  .tabs { display: flex; gap: 4px; margin-bottom: 28px; border-bottom: 1px solid var(--border); }
+  .tab-btn {
+    background: none; border: none; border-bottom: 2px solid transparent;
+    padding: 10px 18px; font-size: 14px; font-weight: 600; color: var(--muted);
+    cursor: pointer; font-family: inherit;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .lang-panel { display: none; }
+  .lang-panel.active { display: block; }
+
+  h2.section {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin: 44px 0 14px; font-weight: 600;
+  }
+  .block { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; margin-bottom: 12px; }
+  .block h3 { font-size: 18px; margin: 0 0 2px; font-weight: 700; }
+  .block h4 { font-size: 15px; margin: 18px 0 6px; font-weight: 600; }
+  .block h4:first-of-type { margin-top: 10px; }
+  .block .tag { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .block > p { margin: 0 0 10px; }
+  .block ul, .block ol { margin: 0 0 10px; padding-left: 20px; }
+  .block li { margin-bottom: 4px; }
+  .lead { font-size: 15px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  td code { font-size: 13px; }
+
+  figure { margin: 0 0 16px; }
+  figure img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--border); border-radius: 6px; background: #fff;
+  }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .note { color: var(--muted); font-size: 13px; border-left: 2px solid var(--border); padding-left: 12px; margin: 0 0 12px; }
+  .srclinks { font-size: 14px; margin: 0 0 10px; }
+  .srclinks a { color: var(--accent); text-decoration: none; margin-right: 14px; }
+  .srclinks a:hover { text-decoration: underline; }
+
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>AI 環境健檢 / AI environment health check</h1>
+  <div class="headline">JiaWen Shen · Design Engineering Team Lead</div>
+  <div class="location">檢測工具、訪談設計與執行 · 2026-07</div>
+  <nav class="links">
+    <a href="../index.html">← 作品目錄 / Index</a>
+    <a href="../portfolio.html">作品集全文 / Portfolio</a>
+    <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">履歷 / Resume</a>
+    <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">LinkedIn</a>
+    <a href="https://github.com/JiaWen-Shen">GitHub</a>
+    <a href="https://jiawen-shen.github.io/worklog/">Worklog</a>
+  </nav>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" data-lang="zh" role="tab">中文</button>
+  <button class="tab-btn" data-lang="en" role="tab">English</button>
+</div>
+
+<!-- ======================= zh ======================= -->
+<div class="lang-panel active" id="panel-zh">
+
+<div class="block">
+  <h3>AI 環境健檢：一支雙擊就能跑的檢測工具，加上 8 場訪談</h3>
+  <div class="tag">工具設計與實作、訪談設計與執行 · 2026-07 · macOS 與 Windows</div>
+  <p class="lead">「我這邊怪怪的」沒辦法處理，因為每個人的怪法不一樣，而且說不清楚。這個工具要做的事是把它變成可複現的檢查項：同一支腳本在每個人的機器上跑一次，輸出同一種格式的報告，然後再談。</p>
+  <div class="srclinks">
+    <a href="https://github.com/JiaWen-Shen/design-engineering/tree/main/ai-env-healthcheck">GitHub 原始檔</a>
+    <a href="https://github.com/JiaWen-Shen/design-engineering/blob/main/ai-env-healthcheck/interview-form.md">訪談題綱</a>
+  </div>
+</div>
+
+<h2 class="section">跑起來長這樣</h2>
+<div class="block">
+  <figure>
+    <img src="img/healthcheck-output.jpg" alt="健檢腳本的終端機輸出，12 項檢查分別標示 pass、fail 或 info，最後一行是摘要">
+    <figcaption>這張圖是照一次真實執行的輸出重新排版的，使用者名稱、裝置名稱與日期都換成了示意值。每一項只有三種結果：pass、fail，或是不判斷對錯、只記錄現況的 info。</figcaption>
+  </figure>
+  <p>受測者拿到的是一個檔案，雙擊就跑，不需要先 clone 任何 repo，也不需要會用終端機。跑完報告存到桌面，用 AirDrop 或任何聊天工具傳回來就結束了。Windows 的使用者拿到的是對應的 PowerShell 版本，在他們平常跑 Claude Code 的那個環境裡執行，不經過 Git Bash 或 WSL，因為那兩個地方看到的設定跟實際使用的環境不一樣。</p>
+</div>
+
+<h2 class="section">設計上的三個決定</h2>
+<div class="block">
+  <h4>一、只讀不寫</h4>
+  <p>兩支收集程式除了寫出自己宣告的報告檔之外，不安裝、不更新、不搬移、不推送、不清理、不修復任何東西。這件事寫在說明文件的第一段，因為受測者要在自己的工作機上跑一支別人給的腳本，他有權知道它不會動到任何東西。</p>
+  <h4>二、不碰憑證</h4>
+  <p>帳號模式是從設定推論出來的，不讀任何憑證。macOS 版用 <code>plutil</code> 取值，而且只取一份白名單上的非敏感純量欄位：使用的 model、三個與 base URL 和快取有關的環境變數。白名單以外的東西不會被讀到，也就不會被寫進報告。</p>
+  <h4>三、不確定就不猜</h4>
+  <p>端點對得上已知的兩種帳號模式時才判定模式，對不上就記成 unknown 或 custom，留給訪談確認，絕不自動修。可攜性配線也一樣：偵測不到不算失敗，只記錄現況，是否需要跨裝置攜帶由訪談確認。</p>
+</div>
+
+<h2 class="section">兩種證據分開收</h2>
+<div class="block">
+  <p>腳本收的是機器看得到的事實，訪談收的是機器看不到的事實。兩邊刻意不混在一份文件裡。</p>
+  <ul>
+    <li><b>腳本</b>：CLI 版本、plugin 有效狀態、MCP server、全域 skill、全域 CLAUDE.md 與 MEMORY.md 是否存在、設定檔是否為有效 JSON、帳號模式、prompt cache 設定、主要使用的 model。另外強制檢查 repo containment，家目錄底下直接放 Git checkout 一律判 fail，每個命中的路徑都列出來。</li>
+    <li><b>訪談</b>：8 場逐人進行，錄影記錄，用固定題綱。問的是工作習慣、卡在哪裡、繞過了什麼、想要但沒有的東西。這些不寫進腳本報告。</li>
+  </ul>
+  <p>訪談者那端另有一支提交腳本，可以一次收多份報告，各自問錄影路徑、各自 commit，最後統一開一個 PR。</p>
+</div>
+
+<h2 class="section">兩個平台都有 regression test</h2>
+<div class="block">
+  <p>檢測工具自己要是壞的，收回來的資料就全部不能用，而且不會有人發現。所以 macOS 與 Windows 兩邊各有一組 regression test，用準備好的假家目錄跑過每一種判定分支：設定正確、設定衝突、沒有設定、端點不認得。</p>
+  <p>後面要做哪些環境工具，需求就是從這次健檢看出來的，所以不是我憑印象決定的。</p>
+  <p class="note">公開副本說明：原始報告是逐人具名的，連同訪談錄音逐字稿一律不公開。這裡公開的是工具本身、題綱與測試。腳本裡的公司閘道位址與內部帳號模式名稱已換成通用名稱，所以這份副本不能直接對任何真實系統執行。</p>
+</div>
+
+</div>
+
+<!-- ======================= en ======================= -->
+<div class="lang-panel" id="panel-en">
+
+<div class="block">
+  <h3>An AI environment health check: one double-clickable tool, and 8 interviews</h3>
+  <div class="tag">Tool design and implementation, interview design and delivery · July 2026 · macOS and Windows</div>
+  <p class="lead">"Something is wrong on my machine" cannot be acted on, because every machine is wrong in its own way and nobody can describe it. The job of this tool is to turn that into a reproducible check: the same script runs once on everybody's machine, writes a report in one format, and then there is something to talk about.</p>
+  <div class="srclinks">
+    <a href="https://github.com/JiaWen-Shen/design-engineering/tree/main/ai-env-healthcheck">Source on GitHub</a>
+    <a href="https://github.com/JiaWen-Shen/design-engineering/blob/main/ai-env-healthcheck/interview-form.md">Interview form</a>
+  </div>
+</div>
+
+<h2 class="section">What a run looks like</h2>
+<div class="block">
+  <figure>
+    <img src="img/healthcheck-output.jpg" alt="Terminal output from the health check, with 12 checks marked pass, fail or info and a summary line at the end">
+    <figcaption>This image is set again from the output of a real run, with the user name, the device name and the date replaced by stand-in values. A check has three outcomes: pass, fail, or info, which records what is there without judging it.</figcaption>
+  </figure>
+  <p>A participant receives one file and double-clicks it. There is nothing to clone first and no terminal knowledge needed. The report lands on the Desktop, and they send it back over AirDrop or any chat tool. Windows users get the matching PowerShell version and run it in the environment they normally use for Claude Code, not through Git Bash or WSL, because the settings visible from those two places are not the settings the real environment uses.</p>
+</div>
+
+<h2 class="section">Three decisions in the design</h2>
+<div class="block">
+  <h4>One: read, never write</h4>
+  <p>Apart from the report files they declare, the collectors install nothing, update nothing, move nothing, push nothing, clean nothing and repair nothing. That sentence is in the first paragraph of the instructions, because a participant is being asked to run somebody else's script on their work machine and has a right to know it will not touch anything.</p>
+  <h4>Two: never touch credentials</h4>
+  <p>Account mode is inferred from the settings, and no credential is read. The macOS collector pulls values with <code>plutil</code> and only for an allowlist of non-sensitive scalar keys: the model in use and three environment variables covering the base URL and caching. Nothing outside the allowlist is read, so nothing outside it can reach the report.</p>
+  <h4>Three: when it cannot tell, it does not guess</h4>
+  <p>An account mode is only declared when the endpoint matches one of the two known modes. Anything else is recorded as unknown or custom, left for the interview to settle, and never repaired automatically. Portability wiring works the same way: not finding it is not a failure, only a fact, and whether the person needs to carry configuration between machines is confirmed in the interview.</p>
+</div>
+
+<h2 class="section">Two kinds of evidence, collected separately</h2>
+<div class="block">
+  <p>The script collects what a machine can see and the interview collects what it cannot, and the two are deliberately kept in separate documents.</p>
+  <ul>
+    <li><b>The script</b>: CLI version, effective plugin state, MCP servers, global skills, whether a global CLAUDE.md and MEMORY.md exist, whether the settings file is valid JSON, account mode, prompt cache settings, and the model in use. It also enforces repository containment: a Git checkout sitting directly under the home directory is a failure, and every matching path is listed.</li>
+    <li><b>The interview</b>: 8 sessions, one person at a time, recorded, against a fixed form. It asks about working habits, where they get stuck, what they work around, and what they want and do not have. None of that goes into the script's report.</li>
+  </ul>
+  <p>On the interviewer's side a submission script takes several reports in one run, asks for each recording separately, commits each one, and opens a single pull request at the end.</p>
+</div>
+
+<h2 class="section">Regression tests on both platforms</h2>
+<div class="block">
+  <p>If the checking tool is itself broken, every piece of data it collects is useless and nobody notices. So macOS and Windows each have a regression suite that runs every branch of the verdict against prepared fake home directories: correct settings, conflicting settings, missing settings, and an endpoint it does not recognise.</p>
+  <p>What the environment tools after it had to do came out of this health check, so the list was not drawn up from my own impressions.</p>
+  <p class="note">About the public copy: the original reports name individual people, and neither they nor the interview transcripts are published. What is published here is the tool itself, the interview form and the tests. The employer's gateway address and the internal account mode names in the scripts were replaced with generic ones, so this copy cannot be run against any real system.</p>
+</div>
+
+</div>
+
+<footer>
+  本頁的截圖取自我自己的檔案，原始檔的公開副本放在 <a href="https://github.com/JiaWen-Shen/design-engineering">design-engineering</a>，發佈前已移除雇主基礎設施位址、內部計畫與 repo 名稱、同事姓名。作品集見<a href="../portfolio.html">這裡</a>。
+  <br>The screenshots come from my own files. Public copies of the originals live in <a href="https://github.com/JiaWen-Shen/design-engineering">design-engineering</a>, with employer infrastructure, internal program and repository names and colleague names removed before publication. The portfolio is <a href="../portfolio.html">here</a>.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.tab-btn');
+  var LANGS = { zh: 'zh-TW', en: 'en' };
+  function setLang(lang) {
+    if (!LANGS[lang]) { lang = 'zh'; }
+    btns.forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lang); });
+    document.querySelectorAll('.lang-panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + lang);
+    });
+    document.documentElement.lang = LANGS[lang];
+    try { localStorage.setItem('resume-lang', lang); } catch (e) {}
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+  var saved;
+  try { saved = localStorage.getItem('resume-lang'); } catch (e) {}
+  setLang(saved || 'zh');
+})();
+</script>
+
+</body>
+</html>
