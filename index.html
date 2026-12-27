@@ -58,6 +58,26 @@
   .block > p { margin: 0 0 10px; }
   .block ul, .block ol { margin: 0 0 10px; padding-left: 20px; }
   .block li { margin-bottom: 4px; }
+  .block > summary { cursor: pointer; list-style: none; display: block; position: relative; padding-right: 26px; }
+  .block > summary::-webkit-details-marker { display: none; }
+  .block > summary::after {
+    content: ""; position: absolute; right: 2px; top: 7px;
+    width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg); transition: transform .15s;
+  }
+  .block[open] > summary::after { transform: rotate(-135deg); top: 10px; }
+  .block > summary:hover h3 { text-decoration: underline; }
+  .block > summary .tag { margin-bottom: 0; }
+  .block[open] > summary .tag { margin-bottom: 12px; }
+  .block > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+
+  .expand-all {
+    display: inline-block; margin: 0 0 18px; padding: 6px 12px; font: inherit; font-size: 13px;
+    color: var(--muted); background: var(--card); border: 1px solid var(--border);
+    border-radius: 6px; cursor: pointer;
+  }
+  .expand-all:hover { color: var(--text); }
+
   .lead { font-size: 15px; }
 
   table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 14px; }
@@ -118,10 +138,14 @@
   </ul>
 </div>
 
+<button type="button" class="expand-all" data-label-open="全部展開" data-label-close="全部收合">全部展開</button>
+
 <h2 class="section">Part 1 — 2026：Design Engineering</h2>
 
-<div class="block">
-  <h3>一、如何導入</h3>
+<details class="block">
+  <summary>
+    <h3>一、如何導入</h3>
+  </summary>
   <p>設計團隊現在有一套自己的開發流程，以 SDLC 的形式寫成文件、由 agent 執行：階段定義、交付前的 gate、一份 design↔engineering contract、ADR。</p>
 
   <h4>導入前</h4>
@@ -178,10 +202,12 @@
   </table>
   <p class="note">關於 commit 數我自己先講清楚：在設計工作的主 repo，我有 136 個 commit，全 repo 約 7,000。這個數字說明的是我不是那條產線的主要作者。我主導並實作的是上表的那幾段，加上第一層整個環境。</p>
   <p>關鍵不是自動化本身，是把人工判斷點逐個收斂成二選一：可機器驗證的做成 check 或 gate，不可驗證的走半自動並留下紀錄。沒有第三種。</p>
-</div>
+</details>
 
-<div class="block">
-  <h3>二、具體怎麼幫助團隊</h3>
+<details class="block">
+  <summary>
+    <h3>二、具體怎麼幫助團隊</h3>
+  </summary>
 
   <h4>省掉的步驟</h4>
   <table>
@@ -204,10 +230,12 @@
     <li>能判斷 AI 產出好不好：anti-AI-slop 的判準與評測方法，不是看順不順眼。</li>
   </ul>
   <p class="note">這一段是教材與工具讓人做得到什麼，不是每個人都已經練到同一個程度。</p>
-</div>
+</details>
 
-<div class="block">
-  <h3>三、分享與教學</h3>
+<details class="block">
+  <summary>
+    <h3>三、分享與教學</h3>
+  </summary>
   <table>
     <tr><th>內容</th><th>規模</th></tr>
     <tr><td>GitHub for UI Designers 系列</td><td>Week 1–6，涵蓋 Git 與 Figma 對照、branch 與 fork、remote 與 local、PR review、衝突處理與安全復原</td></tr>
@@ -221,10 +249,12 @@
     <tr><td>UED hands-on workshop 講義</td><td>雙語</td></tr>
     <tr><td>AI taskforce 技術分享</td><td>獲 Top-3 評等</td></tr>
   </table>
-</div>
+</details>
 
-<div class="block">
-  <h3>四、成效與衡量基準</h3>
+<details class="block">
+  <summary>
+    <h3>四、成效與衡量基準</h3>
+  </summary>
   <table>
     <tr><th>面向</th><th>指標</th><th>現況</th></tr>
     <tr><td>環境可重現</td><td>一次 setup 後 regression test 與 CI matrix 全綠，跨 macOS 與 Windows</td><td>有，自動跑</td></tr>
@@ -249,13 +279,15 @@
     <li>設計交付基準：12 頁 delivery benchmark；Figma 匯出工具 471 行、4 個真實 URL 驗證、正確輸出 75 檔</li>
     <li>語音方法論：20 輪盲測 61.5% 命中、21 頁內部分享</li>
   </ul>
-</div>
+</details>
 
 <h2 class="section">我主導的專案 — 整合工作</h2>
 
-<div class="block">
-  <h3>設計團隊 AI 轉型的整體推動</h3>
-  <div class="tag">2026-04 – 2026-12 · 跨部門推動、制度建立</div>
+<details class="block">
+  <summary>
+    <h3>設計團隊 AI 轉型的整體推動</h3>
+    <div class="tag">2026-04 – 2026-12 · 跨部門推動、制度建立</div>
+  </summary>
   <ul>
     <li>建立 onboarding、環境健檢與日常支援三件套，降低採用門檻。</li>
     <li>一對一排除同仁的環境、權限與工具設定問題。</li>
@@ -263,11 +295,13 @@
     <li>在公司預算調整時做出 AI 存取切換工具，讓團隊的工作不中斷。</li>
     <li>成果：AI taskforce 技術分享獲 Top-3 評等。</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>Storybook 元件庫 pipeline 的推動與跨部門整合</h3>
-  <div class="tag">2026-11 – 2026-12 · 我主導推動的核心專案</div>
+<details class="block">
+  <summary>
+    <h3>Storybook 元件庫 pipeline 的推動與跨部門整合</h3>
+    <div class="tag">2026-11 – 2026-12 · 我主導推動的核心專案</div>
+  </summary>
   <p>把設計系統從一份 Figma 檔加人工抄樣式，變成一條有產出端、有驗證、有部署的元件供應鏈。</p>
   <p class="note">元件庫與文件站的程式碼主要是團隊兩位工程同仁寫的，我在該 repo 只有少量 commit。我的角色是推動建置、定方向、談跨部門與制定流程，以及自己實作分發與治理那一段。</p>
   <h4>我推動與決定的</h4>
@@ -284,45 +318,53 @@
     <li>綁定檢查改 ratchet：設計檔 token 綁定與元件 CSS 實讀 token 的比對，改成只准變好不准變壞。</li>
     <li>provenance 三層防線：生成目錄與手改來源分離、漂移測試、CODEOWNERS 與 linguist-generated 標記。</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>設計團隊的 AI 協作層</h3>
-  <div class="tag">2026-06 – 2026-12 · 本人 244 commits，全 repo 341</div>
+<details class="block">
+  <summary>
+    <h3>設計團隊的 AI 協作層</h3>
+    <div class="tag">2026-06 – 2026-12 · 本人 244 commits，全 repo 341</div>
+  </summary>
   <ul>
     <li>共用 skill：每日流程、晨間簡報、squad 同步、成本優化包。</li>
     <li>需求與週報彙整工具，從會議與信件收斂成結構化輸入。</li>
     <li>同仁環境問題的排除工具與自我檢測腳本。</li>
     <li>中央 raw data pool，讓團隊的分析與報告有共同資料來源。</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>設計與行銷的 AI 內容生產線</h3>
-  <div class="tag">2026-06 – 2026-12</div>
+<details class="block">
+  <summary>
+    <h3>設計與行銷的 AI 內容生產線</h3>
+    <div class="tag">2026-06 – 2026-12</div>
+  </summary>
   <ul>
     <li>需求收斂與跨角色共識：14 張三語偏好調查卡、85 張圖 OCR 去識別品牌後才進調查、8 加 1 份回覆的量化與質性整合。</li>
     <li>收斂出設計語言定案與新的提案版型，並把整套流程沉澱成可重用的評估驅動 pipeline。</li>
     <li>社群內容與簡報產製的 orchestrator skill：含前置檢查、編輯方向對齊、素材補圖、預覽、交付規範；三個視覺表現家族、9 份版型指南。</li>
     <li>發起行銷入口網站計畫。</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>設計工作流的文件、教學與遷移</h3>
-  <div class="tag">2026-04 – 2026-12</div>
+<details class="block">
+  <summary>
+    <h3>設計工作流的文件、教學與遷移</h3>
+    <div class="tag">2026-04 – 2026-12</div>
+  </summary>
   <ul>
     <li>設計師 AI 與 Git 內訓教材系統。</li>
     <li>設計團隊全團 monorepo 提案。</li>
     <li>內部用詞與 style namespace 全面遷移：48 檔散文用詞與 254 處 CSS class 與 token 分兩軌遷移，byte-level 驗證零洩漏。</li>
   </ul>
-</div>
+</details>
 
 <h2 class="section">我主導的專案 — 執行工作</h2>
 
-<div class="block">
-  <h3>設計系統分發架構</h3>
-  <div class="tag">2026-09 – 2026-12</div>
+<details class="block">
+  <summary>
+    <h3>設計系統分發架構</h3>
+    <div class="tag">2026-09 – 2026-12</div>
+  </summary>
   <p>從反覆診斷樣式飄移，到重新定義問題：有設計好的資料模型、沒有設計好的分發機制，所以人變成了 transport。</p>
   <ul>
     <li>元件 CSS 組裝從消費端搬回產出端。產出端 build 出自足 bundle：展開 import、icon 轉 data URI、內嵌字型、逐檔 sha256 的 manifest。消費端只下載、驗 hash、整檔替換。</li>
@@ -331,11 +373,13 @@
     <li>以 binding 資料與實際設定推翻既有結論，證明一項被當成大工程的修補範圍其實很小。</li>
     <li>12 月完成上線：三波試跑一波一個 PR，16 個交付區盤點結案。</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>設計師完稿交付 skill</h3>
-  <div class="tag">2026-05 – 2026-11 · 雙 runtime</div>
+<details class="block">
+  <summary>
+    <h3>設計師完稿交付 skill</h3>
+    <div class="tag">2026-05 – 2026-11 · 雙 runtime</div>
+  </summary>
   <ul>
     <li>交付即走 repo 既有規則與檢查、不自建 gate；畫面更新的 PR 自動通知設計團隊。</li>
     <li>sign-off 從 in-commit marker 重構成 PR-tip attestation commit 加 registry 與嚴格 parser；合併被擋時改為診斷並保留簽核紀錄。</li>
@@ -343,29 +387,35 @@
     <li>事故驅動補強：設計師漏傳未追蹤檔弄壞主線 build 後，加上 push 前對乾淨 worktree 跑檢查的 guard。</li>
     <li>更早同一條線：設計 PR 自動審查 skill，含半自動 merge 衝突分流。五輪對抗式審查，40/40 端到端測試通過。</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>企業 AI 存取管理 plugin</h3>
-  <div class="tag">2026-08 · 116 commits、20 多個 PR</div>
+<details class="block">
+  <summary>
+    <h3>企業 AI 存取管理 plugin</h3>
+    <div class="tag">2026-08 · 116 commits、20 多個 PR</div>
+  </summary>
   <ul>
     <li>單一入口問答流程、token-only 憑證流程、兩套終端 launcher、環境重置精靈。</li>
     <li>安裝 shim 繞開套件市集的陳舊 clone 問題；9 套回歸測試全綠。</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>AI 環境健檢工具與 8 場訪談</h3>
-  <div class="tag">2026-07</div>
+<details class="block">
+  <summary>
+    <h3>AI 環境健檢工具與 8 場訪談</h3>
+    <div class="tag">2026-07</div>
+  </summary>
   <ul>
     <li>訪談者一支、受訪者一支的兩檔可攜檢測工具，需繞過 macOS 三層限制才能在同仁機器上跑起來。</li>
     <li>自己 dogfood 先抓修 4 個真 bug；8 份逐字稿與 18 份機械檢測交叉比對，收斂成三層分類與健檢報告。</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>遠端批次韌體回滾</h3>
-  <div class="tag">2026-11 – 2026-12 · 以 UED 身分從設計做到可上版</div>
+<details class="block">
+  <summary>
+    <h3>遠端批次韌體回滾</h3>
+    <div class="tag">2026-11 – 2026-12 · 以 UED 身分從設計做到可上版</div>
+  </summary>
   <p>這是雲端管理主控台上的一個批次操作功能，讓代理商的管理者一次把一批裝置的韌體退回舊版本。流程是先選版本、下載候選裝置清單、把清單傳回來驗證、打字輸入確認關鍵字才會建立工作，之後在工作列表看進度，跑完再匯出結果。這種功能難的地方不在畫面，而在每一個可能出錯的時刻，要讓操作者知道發生了什麼事，以及接下來還能做什麼，因為這個操作一次會動到上千台別人的機器。</p>
   <p>防誤的三個決定。確認關鍵字要操作者自己打字，不是勾一個 checkbox，因為一次回滾上千台是不可逆的。候選清單在下載過程中只要有一頁失敗，整份就丟掉，不給半份檔案，因為半份清單看起來就是一個正常的 CSV，操作者不會發現少了裝置，傳回來就會回滾到錯的範圍。建立工作的請求絕對不自動重試，因為網路斷掉或回應壞掉的時候，工作到底建立了沒有，光看工作列表是證明不了的，所以介面改成鎖住新的送出，等操作者自己去確認過，才允許重新驗證一次，而不是把同一份檔案再送一次。</p>
   <p>錯誤文案分三層寫，因為三層的產生者不同。一層是 API 本身回的錯誤，一層是驗證階段逐台裝置被擋下來的原因，一層是跑完之後裝置回報的結果原因，三層的產生者不同，能做的處置也不同，所以不能混在一張表裡。最後收斂成兩百條字串，每一條都標上它會出現在哪個畫面，以及這個錯誤該由代理商自己處理、過一會兒重試、還是直接轉給客服。</p>
@@ -378,58 +428,70 @@
     <li>先查 code 與後端 contract 再談設計，確認既有元件早就內建需要的互動，問題是示範頁沒畫出來，不是要新做。也釐清了 i18n key 就是英文原文，在地化交付只需要交英文定稿，時區的來源與格式直接從程式查到。</li>
     <li>介面改走 hash 路由，讓分頁與篩選都進網址。過程中推翻自己三個錯誤斷言，逐一回收並更正四處文件。</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>評估驅動的設計收斂 pipeline</h3>
-  <div class="tag">2026-07</div>
+<details class="block">
+  <summary>
+    <h3>評估驅動的設計收斂 pipeline</h3>
+    <div class="tag">2026-07</div>
+  </summary>
   <ul>
     <li>從品牌 moodboard 的 2×2 分佈，做到 14 卡三語 swipe survey web app。</li>
     <li>85 張圖 OCR 去識別品牌後才進調查，避免既有印象污染評分。</li>
     <li>公開 repo 需要帶秘密的情境，改用 CI 在部署當下注入，不把真值寫進版本庫。</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>客戶語音複製產品化</h3>
-  <div class="tag">2026-06 – 2026-10 · 個人客戶專案</div>
+<details class="block">
+  <summary>
+    <h3>客戶語音複製產品化</h3>
+    <div class="tag">2026-06 – 2026-10 · 個人客戶專案</div>
+  </summary>
   <ul>
     <li>研究為何 AI 難以模仿特定人的寫作聲音，收斂成 voice profile 到平台改寫的兩階段方法論。</li>
     <li>20 輪盲測命中 61.5%，反向解剖失敗樣本收斂出規則修補。</li>
     <li>人工標註正負樣本集、對比式 judge 與 n-gram 統計距離交叉驗證，誠實得出只靠 prompt 的判準會撞上隱性層天花板，拒絕硬調到綠燈。</li>
     <li>接上 sidecar 讓 draft、gate、retry 迴圈真的在客戶編輯台 UI 跑通。</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>把一個人的寫作風格拆成可執行的規則</h3>
-  <div class="tag">2026-12 · 研究與方法</div>
+<details class="block">
+  <summary>
+    <h3>把一個人的寫作風格拆成可執行的規則</h3>
+    <div class="tag">2026-12 · 研究與方法</div>
+  </summary>
   <div class="shot todo">【待寫。要點：拿同一個人的三種語域（對泛指讀者、對特定一個人、對協作者）互相對照，變的部分是場合，沒變的才是這個人；規則依覆蓋率分成規則、傾向、特例三級，低覆蓋的不入規則；九條主張逐條請本人裁定。關鍵發現：頻率量得到「用了多少」，量不到「這是不是我」，所以有一條被量化判為非特徵的習慣，本人否決了統計結論】</div>
-</div>
+</details>
 
-<div class="block">
-  <h3>個人專案</h3>
-  <div class="tag">獨立完成</div>
+<details class="block">
+  <summary>
+    <h3>個人專案</h3>
+    <div class="tag">獨立完成</div>
+  </summary>
   <ul>
     <li><a href="https://holylot.app">holylot.app</a>：獨立製作、運營的非營利解籤網站，設計、前端、後端、營運全部自己來。2026-12 做了資安盤點，抓到流量可繞過 CDN 直連 origin 且來源 IP 可偽造的破口並修掉；邊緣快取設起來後 TTFB 從 0.23–0.38s 降到 0.155–0.280s。</li>
     <li>個人 agent operating system：設定與記憶全走 git 同步、兩種 agent runtime 共用一份指引、hook manifest 與驗證器；量測並砍掉每 session context 開銷 36% 到 44%，加 lint gate 防回流。</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>放大設計能量，以及 AI-native 之下設計師的價值</h3>
+<details class="block">
+  <summary>
+    <h3>放大設計能量，以及 AI-native 之下設計師的價值</h3>
+  </summary>
   <p>放大不是設計師用 AI 畫更多稿。一次性的 AI 產出很容易，難的是讓它在真實產品生產線裡可靠、可重複、真的有用。那才是設計與軟體工程的題目。</p>
   <p>設計師的價值在判斷，不在手速。所以第一件事是把判斷固化成規則。把「這樣對不對」寫成檢查、評測、gate，AI 才能在設計師不在場的時候仍然做出合格的東西。</p>
   <p>第二件事是把人從傳輸層拿掉。設計師的時間不該花在搬檔、對版本、通知誰該更新。</p>
   <p>第三件事是把交付的最後一哩路接起來。設計做得再好，進不了產品就等於沒有。</p>
   <p>AI 能生成一百個方案，不能決定哪一個對。能寫出流暢的文案，不能決定這個產品該對使用者說什麼。所以 AI-native 之下設計師的價值是在不確定的需求裡定義問題、在多個可行解裡做取捨、為「什麼算好」負責。位置從產出者移到判準的設計者與守門人。要守得住，得懂得夠深。</p>
-</div>
+</details>
 
 <h2 class="section">Part 2 — 2026 之前：產品設計</h2>
 
-<div class="block">
-  <h3>1. Trend Micro Deepfake Inspector</h3>
-  <div class="tag">Windows 桌面端 · 免費工具 · 2024-06 – 2024-07 · 產品設計：規格、user flow、UI、文案協調 · 單一設計者</div>
+<details class="block">
+  <summary>
+    <h3>1. Trend Micro Deepfake Inspector</h3>
+    <div class="tag">Windows 桌面端 · 免費工具 · 2024-06 – 2024-07 · 產品設計：規格、user flow、UI、文案協調 · 單一設計者</div>
+  </summary>
 
   <h4>背景</h4>
   <p>視訊通話詐騙的手法從假帳號變成假的臉：詐騙者用 AI 換臉即時假冒成受害者認識的人，在通話中騙取金錢或敏感資訊。這個產品要在短期內推出，是一個免費、獨立、Windows 桌面端的偵測工具，讓使用者在加入視訊通話時能確認對方是不是本人，後來以 Beta 對外發行。</p>
@@ -472,11 +534,13 @@
 
   <h4>交付方式</h4>
   <p>同一份設計稿上分三軌追蹤審查狀態：UI、視覺、文案各自標記完成日。文案需要法務與在地化的時間，拆開追蹤才不會讓整份稿卡在最慢的那一軌。產品以 Beta 發行，介面內建使用者回饋表單連結。</p>
-</div>
+</details>
 
-<div class="block">
-  <h3>2. 大型零售通路商的軟體下載頁改版</h3>
-  <div class="tag">2026 · 產品設計：問題定義、資訊架構、user flow、設計提案</div>
+<details class="block">
+  <summary>
+    <h3>2. 大型零售通路商的軟體下載頁改版</h3>
+    <div class="tag">2026 · 產品設計：問題定義、資訊架構、user flow、設計提案</div>
+  </summary>
 
   <h4>背景</h4>
   <p>消費者在零售通路商買了防毒軟體後，會收到一封信，導向一個下載頁完成安裝與啟用。這個頁面當時很複雜，導致安裝完成率偏低，實際啟用率只有個位數百分比。頁面本身的視覺與競品相近，但啟用表現更差，所以問題不在美觀，在流程。</p>
@@ -506,7 +570,7 @@
   <h4>待補</h4>
   <div class="shot todo">【待確認：這版改版後來有沒有上線？設計檔裡有一塊成效追蹤含改版後的對照，但裡面是內部數字，不能公開。需要一個可公開的說法，例如上線與否、方向是否被採用】</div>
   <p class="note">依本站的公開規則，這個案例不寫通路商名稱、合作服務商名稱、內部票號與內部文件名稱，也不寫任何內部數字。</p>
-</div>
+</details>
 
 </div>
 <!-- ======================= English ======================= -->
@@ -522,10 +586,14 @@
   </ul>
 </div>
 
+<button type="button" class="expand-all" data-label-open="Expand all" data-label-close="Collapse all">Expand all</button>
+
 <h2 class="section">Part 1 — 2026: Design Engineering</h2>
 
-<div class="block">
-  <h3>1. How it was introduced</h3>
+<details class="block">
+  <summary>
+    <h3>1. How it was introduced</h3>
+  </summary>
   <p>The design team now has its own development process, written as an SDLC and executed by agents: phase definitions, a gate before delivery, a design-to-engineering contract, and ADRs.</p>
 
   <h4>Before</h4>
@@ -582,10 +650,12 @@
   </table>
   <p class="note">About commit counts, stated plainly: in the main design repository I have 136 commits out of roughly 7,000. That number says I am not the main author of that production line. What I led and built are the segments above, plus the whole of layer one.</p>
   <p>The point is not automation in itself. It is narrowing each human judgment call down to one of two outcomes: what a machine can verify becomes a check or a gate, and what it cannot verify runs semi-automatically and leaves a record. There is no third option.</p>
-</div>
+</details>
 
-<div class="block">
-  <h3>2. What it does for the team</h3>
+<details class="block">
+  <summary>
+    <h3>2. What it does for the team</h3>
+  </summary>
 
   <h4>Steps that went away</h4>
   <table>
@@ -608,10 +678,12 @@
     <li>Judge whether AI output is good: criteria and evaluation methods against AI slop, rather than whether it looks fine.</li>
   </ul>
   <p class="note">This section is what the material and the tools make people able to do. Being able to do it is not the same as everyone having equal practice at it.</p>
-</div>
+</details>
 
-<div class="block">
-  <h3>3. Teaching and sharing</h3>
+<details class="block">
+  <summary>
+    <h3>3. Teaching and sharing</h3>
+  </summary>
   <table>
     <tr><th>Item</th><th>Scope</th></tr>
     <tr><td>GitHub for UI Designers series</td><td>Weeks 1 to 6, covering Git next to Figma, branches and forks, remote and local, pull request review, conflicts and safe recovery</td></tr>
@@ -625,10 +697,12 @@
     <tr><td>UED hands-on workshop handbook</td><td>Bilingual</td></tr>
     <tr><td>AI taskforce technical session</td><td>Rated top three</td></tr>
   </table>
-</div>
+</details>
 
-<div class="block">
-  <h3>4. Outcomes and how they are measured</h3>
+<details class="block">
+  <summary>
+    <h3>4. Outcomes and how they are measured</h3>
+  </summary>
   <table>
     <tr><th>Area</th><th>Measure</th><th>Status</th></tr>
     <tr><td>Reproducible environment</td><td>Regression tests and the CI matrix pass after one setup, on macOS and Windows</td><td>In place, runs automatically</td></tr>
@@ -653,13 +727,15 @@
     <li>Delivery benchmark: a 12-page benchmark, and a Figma export tool of 471 lines, verified against 4 real URLs, producing 75 correct files</li>
     <li>Voice methodology: 20 blind rounds at 61.5%, a 21-page internal session</li>
   </ul>
-</div>
+</details>
 
 <h2 class="section">Projects I led — integration work</h2>
 
-<div class="block">
-  <h3>Driving the design team's AI transition</h3>
-  <div class="tag">2026-04 – 2026-12 · cross-team driving, process and policy</div>
+<details class="block">
+  <summary>
+    <h3>Driving the design team's AI transition</h3>
+    <div class="tag">2026-04 – 2026-12 · cross-team driving, process and policy</div>
+  </summary>
   <ul>
     <li>Built onboarding, environment health checks and daily support as one package, to lower the cost of adopting it.</li>
     <li>Cleared colleagues' environment, permission and tooling problems one to one.</li>
@@ -667,11 +743,13 @@
     <li>Built an AI access switching tool when the company's budget changed, so the team's work did not stop.</li>
     <li>Result: the AI taskforce technical session was rated top three.</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>Driving the Storybook component library pipeline across teams</h3>
-  <div class="tag">2026-11 – 2026-12 · the core project I drove</div>
+<details class="block">
+  <summary>
+    <h3>Driving the Storybook component library pipeline across teams</h3>
+    <div class="tag">2026-11 – 2026-12 · the core project I drove</div>
+  </summary>
   <p>This turned the design system from one Figma file plus hand-copied styles into a component supply chain with a producer side, verification and deployment.</p>
   <p class="note">The component library and documentation site code was written mostly by two engineering colleagues, and I have only a few commits in that repository. My role was driving the build, setting direction, negotiating across teams and defining the process, plus building the distribution and governance part myself.</p>
   <h4>What I drove and decided</h4>
@@ -688,45 +766,53 @@
     <li>Turning the binding check into a ratchet: the comparison between design file token bindings and the tokens the component CSS actually reads can now only improve.</li>
     <li>Three layers of provenance defense: generated directories separated from hand-edited sources, a drift test, and CODEOWNERS plus linguist-generated markers.</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>The design team's AI collaboration layer</h3>
-  <div class="tag">2026-06 – 2026-12 · 244 commits by me, 341 in the repository</div>
+<details class="block">
+  <summary>
+    <h3>The design team's AI collaboration layer</h3>
+    <div class="tag">2026-06 – 2026-12 · 244 commits by me, 341 in the repository</div>
+  </summary>
   <ul>
     <li>Shared skills: daily workflow, morning briefing, squad sync, and a cost optimization pack.</li>
     <li>Requirements and weekly report tools that turn meetings and email into structured input.</li>
     <li>Troubleshooting tools and self-check scripts for colleagues' environment problems.</li>
     <li>A central raw data pool, so the team's analysis and reports share one source.</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>An AI content pipeline between design and marketing</h3>
-  <div class="tag">2026-06 – 2026-12</div>
+<details class="block">
+  <summary>
+    <h3>An AI content pipeline between design and marketing</h3>
+    <div class="tag">2026-06 – 2026-12</div>
+  </summary>
   <ul>
     <li>Requirements convergence and cross-role consensus: 14 trilingual preference cards, 85 images put through OCR de-identification before the survey, and 8 plus 1 responses integrated quantitatively and qualitatively.</li>
     <li>Converged on a design language decision and a new proposal template, and turned the whole process into a reusable evaluation-driven pipeline.</li>
     <li>An orchestrator skill for social content and deck production: pre-checks, editorial alignment, image sourcing, preview and delivery rules, with three visual families and 9 template guides.</li>
     <li>Started a marketing portal initiative.</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>Documentation, teaching and migration for the design workflow</h3>
-  <div class="tag">2026-04 – 2026-12</div>
+<details class="block">
+  <summary>
+    <h3>Documentation, teaching and migration for the design workflow</h3>
+    <div class="tag">2026-04 – 2026-12</div>
+  </summary>
   <ul>
     <li>An internal training system for designers on AI and Git.</li>
     <li>A monorepo proposal for the whole design team.</li>
     <li>A full migration of internal wording and the style namespace: 48 files of prose wording and 254 CSS class and token sites migrated on two tracks, with byte-level verification showing no leakage.</li>
   </ul>
-</div>
+</details>
 
 <h2 class="section">Projects I led — hands-on work</h2>
 
-<div class="block">
-  <h3>Design system distribution architecture</h3>
-  <div class="tag">2026-09 – 2026-12</div>
+<details class="block">
+  <summary>
+    <h3>Design system distribution architecture</h3>
+    <div class="tag">2026-09 – 2026-12</div>
+  </summary>
   <p>This started from repeatedly diagnosing style drift and ended in a different problem statement: the data model was well designed and the distribution mechanism was not, so people had become the transport.</p>
   <ul>
     <li>Component CSS assembly moved from the consumer side back to the producer side: the build produces a self-contained bundle, with imports expanded, icons as data URIs, fonts inlined, and a per-file sha256 manifest. The consumer side only downloads, verifies the hash and replaces whole files.</li>
@@ -735,11 +821,13 @@
     <li>Binding data and real configuration overturned an existing conclusion, showing that a repair treated as a large project was in fact small.</li>
     <li>Rollout completed in December: three pilot waves with one pull request each, and 16 delivery areas reviewed and closed.</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>The delivery skill for designers</h3>
-  <div class="tag">2026-05 – 2026-11 · two runtimes</div>
+<details class="block">
+  <summary>
+    <h3>The delivery skill for designers</h3>
+    <div class="tag">2026-05 – 2026-11 · two runtimes</div>
+  </summary>
   <ul>
     <li>Delivery runs on the repository's existing rules and checks rather than a gate of its own, and a pull request that changes a screen notifies the design team automatically.</li>
     <li>Sign-off was rebuilt from an in-commit marker into a pull-request-tip attestation commit with a registry and a strict parser. When a merge is blocked it now reports a diagnosis and keeps the sign-off record, instead of handing the problem back to the reviewer.</li>
@@ -747,29 +835,35 @@
     <li>Hardened after an incident: when a designer left an untracked file behind and broke the trunk build, a guard was added that runs checks against a clean worktree before pushing.</li>
     <li>Earlier on the same line: an automatic review skill for design pull requests, with semi-automatic merge conflict routing, five adversarial review rounds and 40 of 40 end-to-end tests passing.</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>Enterprise AI access management plugin</h3>
-  <div class="tag">2026-08 · 116 commits, over 20 pull requests</div>
+<details class="block">
+  <summary>
+    <h3>Enterprise AI access management plugin</h3>
+    <div class="tag">2026-08 · 116 commits, over 20 pull requests</div>
+  </summary>
   <ul>
     <li>A single question-and-answer entry point, a token-only credential flow, two terminal launchers, and an environment reset wizard.</li>
     <li>An install shim works around stale clones in the plugin marketplace, and 9 regression suites pass.</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>An AI environment health check tool and 8 interviews</h3>
-  <div class="tag">2026-07</div>
+<details class="block">
+  <summary>
+    <h3>An AI environment health check tool and 8 interviews</h3>
+    <div class="tag">2026-07</div>
+  </summary>
   <ul>
     <li>A two-file portable check tool, one for the interviewer and one for the interviewee, which had to get past three layers of macOS restrictions to run on a colleague's machine.</li>
     <li>Dogfooding found and fixed 4 real bugs first. Then 8 transcripts and 18 mechanical checks were cross-read into a three-layer classification and a health report.</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>Remote batch firmware rollback</h3>
-  <div class="tag">2026-11 – 2026-12 · from design to shippable, as a UED</div>
+<details class="block">
+  <summary>
+    <h3>Remote batch firmware rollback</h3>
+    <div class="tag">2026-11 – 2026-12 · from design to shippable, as a UED</div>
+  </summary>
   <p>This is a batch operation in a cloud management console that lets a partner's administrator roll a group of devices back to an older firmware version in one go. The operator picks a version, downloads the list of candidate devices, uploads that list back for validation, and types a confirmation keyword before any job is created, then watches the job in a list and exports the result once it finishes. The hard part of a feature like this is not the screen, it is that at every point where something can go wrong the operator has to know what happened and what they can still do about it, because one run touches thousands of machines that belong to someone else.</p>
   <p>Three decisions about preventing mistakes.The operator types the confirmation keyword rather than ticking a checkbox, because rolling back thousands of devices cannot be undone. If any page fails while the candidate list is being downloaded, the whole file is discarded and no partial file is offered, because a partial list still looks like a perfectly normal CSV, the operator would not notice the missing devices, and uploading it would roll back the wrong set. The create request is never retried automatically, because when the network drops or the response comes back malformed, the job list alone cannot prove whether the job was created, so the interface locks further submissions until the operator confirms they have checked, and then allows a fresh validation rather than resending the same file.</p>
   <p>The error copy is written in three layers, because each layer has a different producer.One layer is the errors the API returns, one is the per-device reasons raised during validation, and one is the result reasons the devices report after the rollback has run. The producers differ and so do the actions available, so they cannot share one table. It came to around two hundred strings, each tagged with the surface it appears on and with whether the partner can fix it themselves, should retry in a while, or should go to support.</p>
@@ -782,58 +876,70 @@
     <li>I read the code and the backend contract before discussing design, which showed that the existing components already had the interactions the feature needed, so the problem was that the demo page did not show them, not that they had to be built. It also established that the i18n keys are the English source text, so localization delivery only needs the final English, and the time zone source and format came straight from the code.</li>
     <li>The interface moved to hash routing so paging and filters live in the URL. Along the way I overturned three of my own wrong assertions and corrected four documents.</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>An evaluation-driven design convergence pipeline</h3>
-  <div class="tag">2026-07</div>
+<details class="block">
+  <summary>
+    <h3>An evaluation-driven design convergence pipeline</h3>
+    <div class="tag">2026-07</div>
+  </summary>
   <ul>
     <li>From a 2 by 2 distribution of brand moodboards to a trilingual 14-card swipe survey web app.</li>
     <li>85 images went through OCR brand de-identification before the survey, so existing impressions could not contaminate the scores.</li>
     <li>For a public repository that needs a secret, the value is injected by CI at deploy time rather than committed.</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>Productizing client voice replication</h3>
-  <div class="tag">2026-06 – 2026-10 · personal client project</div>
+<details class="block">
+  <summary>
+    <h3>Productizing client voice replication</h3>
+    <div class="tag">2026-06 – 2026-10 · personal client project</div>
+  </summary>
   <ul>
     <li>Researched why AI struggles to imitate one person's writing voice, and converged on a two-stage method: a voice profile, then platform rewriting.</li>
     <li>20 blind rounds hit 61.5%, and dissecting the failures produced rule repairs.</li>
     <li>A hand-labeled positive and negative sample set, a contrastive judge and n-gram statistical distance cross-checked each other, giving the honest conclusion that prompt-only criteria hit a ceiling at the implicit layer. I did not force the score green.</li>
     <li>A sidecar made the draft, gate and retry loop actually run in the client's editor interface.</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>Turning one person's writing style into executable rules</h3>
-  <div class="tag">2026-12 · research and method</div>
+<details class="block">
+  <summary>
+    <h3>Turning one person's writing style into executable rules</h3>
+    <div class="tag">2026-12 · research and method</div>
+  </summary>
   <div class="shot todo">[To be written. Core points: contrast the same person's three registers (writing for a general reader, for one particular person, and for a collaborator); what changes is the occasion, and what stays is the person. Rules are graded by coverage into rule, tendency and exception, and a low-coverage habit never becomes a rule. Nine claims were put to the subject one by one for a ruling. The key finding: frequency measures how often something is used, not whether it is the person, so one habit the statistics dismissed was reinstated by the subject's own ruling.]</div>
-</div>
+</details>
 
-<div class="block">
-  <h3>Personal projects</h3>
-  <div class="tag">Built alone</div>
+<details class="block">
+  <summary>
+    <h3>Personal projects</h3>
+    <div class="tag">Built alone</div>
+  </summary>
   <ul>
     <li><a href="https://holylot.app">holylot.app</a>: a non-profit Chinese fortune-stick interpretation site I build and run myself, covering design, front end, back end and operations. A December 2026 security review found that traffic could bypass the CDN and reach the origin directly with a forgeable source IP, which made the existing rate limit useless, and fixed it. After edge caching, TTFB fell from 0.23–0.38s to 0.155–0.280s.</li>
     <li>A personal agent operating system: configuration and memory synced through git, one set of instructions shared by two agent runtimes, a hook manifest and validators. Context cost per session was measured and cut by 36% to 44%, with a lint gate to stop it creeping back.</li>
   </ul>
-</div>
+</details>
 
-<div class="block">
-  <h3>Amplifying design, and what a designer is worth in an AI-native setting</h3>
+<details class="block">
+  <summary>
+    <h3>Amplifying design, and what a designer is worth in an AI-native setting</h3>
+  </summary>
   <p>Amplification does not mean a designer drawing more screens with AI. A one-off AI output is easy. The hard part is making it reliable, repeatable and genuinely useful inside a real production line. That is the design and software engineering problem.</p>
   <p>A designer's value is judgment, not drawing speed. So the first thing is turning judgment into rules. Once the criteria for "is this right" become checks, evaluations and gates, AI can still produce acceptable work when the designer is not there.</p>
   <p>The second thing is taking people out of the transport layer. A designer's time should not go on moving files, matching versions and telling people to update.</p>
   <p>The third thing is connecting the last mile of delivery. However good the design is, it counts for nothing if it never reaches the product.</p>
   <p>AI can generate a hundred options and cannot decide which one is right. It can write fluent copy and cannot decide what this product should say to its users. So in an AI-native setting a designer's value is defining the problem inside uncertain requirements, choosing among workable options, and owning what counts as good. The designer moves from producer to the person who designs the criteria and guards them. Guarding them takes a deep enough understanding of the material.</p>
-</div>
+</details>
 
 <h2 class="section">Part 2 — Before 2026: product design</h2>
 
-<div class="block">
-  <h3>1. Trend Micro Deepfake Inspector</h3>
-  <div class="tag">Windows desktop · free tool · 2024-06 – 2024-07 · product design: spec, user flow, UI, copy coordination · sole designer</div>
+<details class="block">
+  <summary>
+    <h3>1. Trend Micro Deepfake Inspector</h3>
+    <div class="tag">Windows desktop · free tool · 2024-06 – 2024-07 · product design: spec, user flow, UI, copy coordination · sole designer</div>
+  </summary>
 
   <h4>Background</h4>
   <p>Video call fraud moved from fake accounts to fake faces: an attacker uses real-time AI face swapping to impersonate somebody the victim knows, and extracts money or sensitive information during the call. This product had to ship on a short timeline as a free, standalone Windows desktop detection tool, so a user joining a video call could check whether the other person is really who they claim to be. It was later released as a beta.</p>
@@ -876,11 +982,13 @@
 
   <h4>How it was delivered</h4>
   <p>Review status was tracked on three tracks in the same file, with UI, visual and copy each carrying their own completion date. Copy needs time from legal and localization, and tracking it separately keeps the whole file from waiting on the slowest track. The product shipped as a beta with a feedback form link in the interface.</p>
-</div>
+</details>
 
-<div class="block">
-  <h3>2. Redesigning a software download page for a large retailer</h3>
-  <div class="tag">2026 · product design: problem definition, information architecture, user flow, design proposal</div>
+<details class="block">
+  <summary>
+    <h3>2. Redesigning a software download page for a large retailer</h3>
+    <div class="tag">2026 · product design: problem definition, information architecture, user flow, design proposal</div>
+  </summary>
 
   <h4>Background</h4>
   <p>A customer who buys security software at a retailer receives an email that leads to a download page, where they install and activate the product. That page was complex at the time, installation completion was low, and actual activation sat in the low single digits as a percentage. The page looked much like comparable products, but performed worse, so the problem was not how it looked. It was the flow.</p>
@@ -910,7 +1018,7 @@
   <h4>Open</h4>
   <div class="shot todo">[To confirm: did this redesign ship? The board holds a performance tracking section with an after comparison, but it contains internal figures that cannot be published. A publishable statement is needed, for example whether it shipped and whether the direction was adopted]</div>
   <p class="note">Under this site's publication rules, this case study names no retailer, no partner service, no internal ticket or document, and no internal figures.</p>
-</div>
+</details>
 
 </div>
 
@@ -937,6 +1045,17 @@
   btns.forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.dataset.lang); });
   });
+  document.querySelectorAll('.expand-all').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = btn.closest('.lang-panel');
+      var blocks = panel.querySelectorAll('details.block');
+      var open = btn.dataset.state !== 'open';
+      blocks.forEach(function (d) { d.open = open; });
+      btn.dataset.state = open ? 'open' : 'closed';
+      btn.textContent = open ? btn.dataset.labelClose : btn.dataset.labelOpen;
+    });
+  });
+
   var saved;
   try { saved = localStorage.getItem('resume-lang'); } catch (e) {}
   setLang(saved || 'zh');
