@@ -8,8 +8,8 @@ repository and are copied here by its `publish.sh`, so edit them there rather th
 
 | Page | What it is |
 |---|---|
-| [`index.html`](index.html) | The card index of every work, bilingual. The landing page. |
-| [`portfolio.html`](portfolio.html) | The portfolio in full, bilingual. |
+| [`index.html`](index.html) | The portfolio in full, bilingual. The landing page. |
+| [`works.html`](works.html) | A card directory of every work, bilingual. |
 | [`resume.html`](resume.html) | The resume, bilingual. Facts come from LinkedIn. |
 | [`work/`](work/) | One case study page per work, with screenshots. |
 
