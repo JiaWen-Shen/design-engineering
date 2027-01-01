@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>holylot · JiaWen Shen</title>
+<meta name="description" content="holylot.app, a non-profit oracle-lot interpretation site built and run solo, and the open CC0 dataset behind it: the original poems and allusion titles of 8 Taiwanese oracle-lot systems, 479 lots, proofread by hand and released for anyone to use.">
+<style>
+  :root {
+    /* the system */
+    --bg: #ffffff;
+    --ink: #141414;
+    --muted: #6a6a64;
+    --rule: #ebe9e4;
+    --line-art: #8a8a8a;   /* the ink at 50% over white, for diagram strokes */
+    --measure: 36rem;
+    --pad: clamp(24px, 6vw, 88px);
+    --ease: cubic-bezier(.16,1,.3,1);
+    /* old names kept so nothing in the markup breaks */
+    --fg: var(--ink);
+    --text: var(--ink);
+    --border: var(--rule);
+    --card: var(--bg);
+    --accent: var(--ink);
+    --link: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Noto Sans TC", sans-serif;
+    font-size: 17px; line-height: 1.75; padding-top: 62px;
+    -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1180px; margin: 0 auto; }
+
+  /* ---------- top rail ---------- */
+  .rail {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+    padding: 20px var(--pad) 16px; font-size: 13px; letter-spacing: .02em;
+    background: var(--bg); border-bottom: 1px solid var(--rule);
+  }
+  .rail__nav { display: flex; gap: 18px; align-items: baseline; color: var(--muted); flex-wrap: wrap; }
+  .rail__nav a { position: relative; }
+  .rail__nav a::after {
+    content: ""; position: absolute; left: 0; right: 100%; bottom: -3px;
+    height: 1px; background: var(--ink); transition: right 320ms var(--ease);
+  }
+  .rail__nav a:hover { color: var(--ink); }
+  .rail__nav a:hover::after { right: 0; }
+  .langsw { display: inline-flex; gap: 6px; align-items: baseline; color: var(--muted); }
+  .langsw .tab-btn {
+    font: inherit; font-size: 13px; background: none; border: 0; padding: 0;
+    cursor: pointer; color: var(--muted);
+  }
+  .langsw .tab-btn.active { color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(72px, 14vh, 150px) var(--pad) clamp(66px, 11vh, 118px); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); gap: clamp(36px, 7vw, 96px); align-items: center; }
+  .hero__eyebrow { margin: 0 0 clamp(28px, 5vh, 50px); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .hero__display { margin: 0; font-size: clamp(1.75rem, 3.5vw, 2.9rem); line-height: 1.26; font-weight: 400; letter-spacing: -.02em; }
+  .hero__stmt { display: block; word-break: keep-all; text-wrap: balance; }
+  .hero__stmt--zh { white-space: nowrap; }
+  .hero__credit { display: block; margin-top: 1.1em; font-size: .95rem; line-height: 1.6; letter-spacing: 0; color: var(--muted); }
+  .hero__credit .n { font-variant-numeric: tabular-nums; }
+  .hero__sub { margin: clamp(28px, 4vh, 44px) 0 0; max-width: var(--measure); color: var(--muted); font-size: 1rem; }
+
+  /* ---------- the two-layer diagram ---------- */
+  .diagram { width: 100%; max-width: 440px; height: auto; }
+  .diagram .ln { fill: none; stroke: var(--line-art); stroke-width: 1; stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+                 animation: draw 1200ms var(--ease) forwards; }
+  .diagram .lbl { font-size: 11px; letter-spacing: .06em; fill: var(--muted); opacity: 0; animation: fadein 600ms var(--ease) forwards; }
+  .diagram .lbl--big { font-size: 13px; fill: var(--ink); letter-spacing: 0; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fadein { to { opacity: 1; } }
+
+  /* ---------- sections ---------- */
+  .lang-panel { display: none; }
+  .lang-panel.active { display: block; }
+  h2.section {
+    margin: clamp(72px, 11vh, 124px) 0 18px; padding: 30px var(--pad) 0;
+    border-top: 1px solid var(--rule);
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 400;
+  }
+  h2.section + * { margin-top: 0; }
+
+  /* ---------- the portfolio intro ---------- */
+  .intro { padding: 0 var(--pad); max-width: calc(var(--measure) + 2 * var(--pad)); }
+  .intro p { margin: 0 0 14px; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro .lead { font-size: 1.12rem; letter-spacing: -.01em; }
+  .intro ul { margin: 0 0 14px; padding-left: 1.05em; }
+  .intro li { margin-bottom: 7px; }
+
+  /* ---------- collapsible work blocks (portfolio) ---------- */
+  .expand-all {
+    display: inline-block; margin: 26px 0 0; padding: 0 var(--pad); font: inherit; font-size: 13px;
+    color: var(--muted); background: none; border: 0; cursor: pointer;
+  }
+  .expand-all:hover { color: var(--ink); }
+  .block {
+    border-top: 1px solid var(--rule); padding: 0 var(--pad);
+    position: relative; overflow: hidden;
+  }
+  details.block::before {
+    content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0;
+    background: var(--ink); transition: width 520ms var(--ease);
+  }
+  details.block:hover::before { width: 100%; }
+  .block > summary {
+    cursor: pointer; list-style: none; display: block; position: relative;
+    padding: 20px 30px 20px 0;
+  }
+  .block > summary::-webkit-details-marker { display: none; }
+  .block > summary::after {
+    content: ""; position: absolute; right: 2px; top: 27px;
+    width: 7px; height: 7px; border-right: 1px solid var(--muted); border-bottom: 1px solid var(--muted);
+    transform: rotate(45deg); transition: transform 320ms var(--ease);
+  }
+  .block[open] > summary::after { transform: rotate(-135deg); top: 30px; }
+  .block > summary h3 { transition: transform 420ms var(--ease); }
+  details.block:hover > summary h3 { transform: translateX(6px); }
+  .block h3 { font-size: 1.12rem; margin: 0; font-weight: 400; letter-spacing: -.01em; }
+  .block h4 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 28px 0 10px; font-weight: 400; color: var(--muted); }
+  .block .tag { color: var(--muted); font-size: 12px; letter-spacing: .06em; margin-top: 4px; }
+  .block > p, .block > ul, .block > ol, .block > table, .block > figure, .block > div { max-width: 58rem; }
+  .block p, .block ul, .block ol { margin: 0 0 16px; max-width: var(--measure); }
+  .block ul, .block ol { padding-left: 1.05em; }
+  .block li { margin-bottom: 7px; }
+  .block[open] { padding-bottom: 20px; }
+
+  /* ---------- the card directory ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0 clamp(28px, 4vw, 56px); padding: 0 var(--pad); }
+  .card {
+    display: block; border-top: 1px solid var(--rule); padding: 20px 0 22px;
+    position: relative; overflow: hidden; color: inherit;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0;
+    background: var(--ink); transition: width 520ms var(--ease);
+  }
+  a.card:hover::before { width: 100%; }
+  .card .tag { color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  .card h3 { margin: 0 0 8px; font-size: 1.08rem; font-weight: 400; letter-spacing: -.01em; transition: transform 420ms var(--ease); }
+  a.card:hover h3 { transform: translateX(6px); }
+  .card p { margin: 0 0 12px; font-size: .94rem; color: var(--muted); }
+  .card .cta { font-size: .88rem; color: var(--ink); }
+  .card .wip { font-size: .88rem; color: var(--muted); }
+  .card .wip::before { content: ""; }
+
+  /* ---------- the resume ---------- */
+  .summary { padding: 0 var(--pad); max-width: calc(var(--measure) + 2 * var(--pad)); }
+  .summary p { margin: 0 0 14px; }
+  .summary p:last-child { margin-bottom: 0; }
+  .summary h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; margin: 28px 0 10px; color: var(--muted); }
+  .summary ul { margin: 0 0 14px; padding-left: 1.05em; }
+  .summary li { margin-bottom: 7px; }
+
+  .job { border-top: 1px solid var(--rule); padding: 24px var(--pad) 26px; }
+  .job:first-of-type { border-top: 0; }
+  .job h3 { margin: 0; font-size: 1.18rem; font-weight: 400; letter-spacing: -.01em; }
+  .job .tenure { color: var(--muted); font-size: 13px; letter-spacing: .04em; margin-top: 4px; }
+  .role { margin-top: 26px; max-width: 58rem; }
+  .role:first-of-type { margin-top: 20px; }
+  .role h4 { margin: 0 0 4px; font-size: 1rem; font-weight: 400; }
+  .role .meta { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  .role p { margin: 0 0 12px; max-width: var(--measure); }
+  .role ul, .role ol { margin: 0 0 12px; padding-left: 1.05em; max-width: var(--measure); }
+  .role li { margin-bottom: 6px; }
+
+  .cell { border-top: 1px solid var(--rule); padding: 22px 0 24px; }
+  .cell h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+  .cell ul { margin: 0; padding-left: 1.05em; }
+  .cell li { margin-bottom: 6px; }
+  .cell .edu { margin-bottom: 14px; }
+  .cell .edu:last-child { margin-bottom: 0; }
+  .cell .edu strong { display: block; font-weight: 400; }
+  .cell .edu span { display: block; color: var(--muted); font-size: .92rem; }
+
+  /* ---------- shared content bits ---------- */
+  table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 14.5px; max-width: 58rem; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
+  th { color: var(--muted); font-weight: 400; font-size: 13px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  figure { margin: clamp(30px, 5vh, 52px) 0; max-width: 54rem; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: .88rem; color: var(--muted); max-width: var(--measure); }
+  .shot { color: var(--muted); font-size: .88rem; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 0 16px; max-width: 54rem; }
+  .note { color: var(--muted); font-size: .92rem; border-left: 1px solid var(--rule); padding-left: 14px; margin: 0 0 16px; max-width: var(--measure); }
+  .todo { color: var(--muted); }
+  p a, li a, td a, figcaption a, .note a { border-bottom: 1px solid var(--rule); transition: border-color 240ms var(--ease); }
+  p a:hover, li a:hover, td a:hover, figcaption a:hover, .note a:hover { border-color: var(--ink); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; }
+
+  /* ---------- work case study pages ---------- */
+  .lead { font-size: 1.12rem; letter-spacing: -.01em; max-width: var(--measure); }
+  .srclinks { padding: 0 var(--pad); margin: 24px 0 0; font-size: .92rem; color: var(--muted); }
+  .block .srclinks { padding-left: 0; padding-right: 0; }
+  .srclinks a { border-bottom: 1px solid var(--rule); transition: border-color 240ms var(--ease); margin-right: 16px; }
+  .srclinks a:hover { border-color: var(--ink); }
+  div.block { padding-top: 22px; padding-bottom: 4px; }
+  div.block h3 { font-size: 1.18rem; margin-bottom: 4px; }
+
+  footer { border-top: 1px solid var(--rule); margin-top: clamp(56px, 9vh, 96px); padding: 28px var(--pad) 72px; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    .rail { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .rail > span { white-space: nowrap; }
+    .rail__nav { gap: 14px; font-size: 12.5px; }
+    body { padding-top: 104px; }
+    .rail { padding-top: 14px; padding-bottom: 12px; }
+    html { scroll-padding-top: 118px; }
+  }
+  @media (max-width: 900px) { .hero__grid { grid-template-columns: minmax(0,1fr); } }
+  @media (max-width: 820px) {
+    .hero__stmt--zh { white-space: normal; }
+    .grid { grid-template-columns: minmax(0,1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before { transition-duration: 1ms !important; animation: none !important; }
+    .diagram .ln { stroke-dashoffset: 0; }
+    .diagram .lbl { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="rail">
+  <span>JiaWen Shen</span>
+  <nav class="rail__nav">
+    <a href="../works.html" data-en="Index">作品目錄</a>
+    <a href="../index.html" data-en="Portfolio">作品集</a>
+    <a href="../resume.html" data-en="Resume">履歷</a>
+    <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">LinkedIn</a>
+    <a href="https://github.com/JiaWen-Shen">GitHub</a>
+    <a href="https://jiawen-shen.github.io/worklog/">Worklog</a>
+    <span class="langsw">
+      <button class="tab-btn active" data-lang="zh">中</button>
+      <span>/</span>
+      <button class="tab-btn" data-lang="en">EN</button>
+    </span>
+  </nav>
+</div>
+
+<!-- ======================= zh ======================= -->
+<div class="lang-panel active" id="panel-zh">
+
+<section class="hero">
+  <p class="hero__eyebrow">個人開源專案 · 2027-01</p>
+  <h1 class="hero__display">
+    <span class="hero__stmt">holylot / 解籤網站與它背後的開放資料集</span>
+  </h1>
+</section>
+
+
+<div class="block">
+  <h3>holylot.app：一個人做完整條線，資料層再開放出來給所有人用</h3>
+  <div class="tag">個人專案 · 設計 + 前端 + 後端 + 營運 · 資料集採 CC0</div>
+  <p class="lead">holylot.app 是我獨立製作、獨立運營的非營利線上解籤服務，設計、前端、後端、營運四件事都自己來。做這個網站的過程裡，我把最底層的籤詩資料整理成一份獨立的開放資料集 taiwan-oracle-lots：台灣傳統籤詩本來就是流傳數百年的公共智慧，不該被鎖在各家網站裡，所以我把原文與典故名稱逐條校對後，以 CC0 公眾領域釋出，任何人都能自由取用、改作、再散布。</p>
+  <div class="srclinks">
+    <a href="https://holylot.app">holylot.app</a>
+    <a href="https://github.com/JiaWen-Shen/taiwan-oracle-lots">資料集原始碼</a>
+    <a href="https://github.com/JiaWen-Shen/taiwan-oracle-lots#readme">README</a>
+  </div>
+</div>
+
+<h2 class="section">開放資料集：8 個系統、479 支籤</h2>
+<div class="block">
+  <p>這份資料集收錄 8 種籤詩系統、共 479 支籤的原文與典故名稱，同時以結構化 JSON 與人類可讀 Markdown 兩種格式公開。每一筆都有穩定識別碼、籤號、原詩四句，以及（在來源有提供時的）吉凶等級與典故名稱。所有原文與典故名稱都由我逐條人工勘誤校驗過，不是爬蟲抓完就上。</p>
+  <table>
+    <thead><tr><th>系統</th><th class="num">支數</th><th class="num">含典故</th></tr></thead>
+    <tbody>
+      <tr><td>觀音靈籤</td><td class="num">100</td><td class="num">100</td></tr>
+      <tr><td>關帝靈籤</td><td class="num">100</td><td class="num">100</td></tr>
+      <tr><td>六十甲子籤</td><td class="num">60</td><td class="num">60</td></tr>
+      <tr><td>呂祖靈籤</td><td class="num">60</td><td class="num">51</td></tr>
+      <tr><td>福德正神靈籤</td><td class="num">32</td><td class="num">0</td></tr>
+      <tr><td>保生大帝籤</td><td class="num">60</td><td class="num">0</td></tr>
+      <tr><td>月老籤（台南）</td><td class="num">27</td><td class="num">0</td></tr>
+      <tr><td>月老籤（樂成宮）</td><td class="num">40</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+  <p class="note">籤詩原文屬傳統公共領域。資料集以 CC0 1.0 釋出，可商用、免標示出處。原文主要整理自各廟方網站與流通籤本。</p>
+</div>
+
+<h2 class="section">資料邊界劃在哪，缺的地方就讓它缺</h2>
+<div class="block">
+  <p>這份資料只收「籤詩原文」與「典故名稱」這類屬於傳統公共領域的內容，不收各家網站或籤本的白話解析、語譯、聖意這些衍生解讀，也不收典故故事的全文。原因是後者的著作權多半歸原整理者，不是公共財，所以劃在界線外，要用請向原始來源取得。</p>
+  <p>吉凶等級也照同一個原則處理。不同廟宇與籤本的分級用語本來就不一致，有幾個系統的來源根本沒有提供統一分級。遇到這種情況，<code>rank</code> 一律填 <code>null</code>，而不是自己挑一套等級硬套上去。缺的資料就讓它誠實地缺，比填一個看起來完整、其實是我編的值要好。</p>
+</div>
+
+<h2 class="section">網站本身：一次資安盤點與一次快取優化</h2>
+<div class="block">
+  <p>2026-12 我替 holylot.app 做了一次資安盤點，抓到一個破口：流量可以繞過 CDN 直連 origin，而且來源 IP 可以偽造，這讓原本設在邊緣的流量限制形同虛設。盤出來之後把這條路堵掉了。</p>
+  <p>同一段時間把邊緣快取設起來，TTFB 從 0.23–0.38s 降到 0.155–0.280s。整條線從設計、前端、後端到這類營運層的調校，都是一個人負責。</p>
+</div>
+
+</div>
+
+<!-- ======================= en ======================= -->
+<div class="lang-panel" id="panel-en">
+
+<section class="hero">
+  <p class="hero__eyebrow">個人開源專案 · 2027-01</p>
+  <h1 class="hero__display">
+    <span class="hero__stmt">holylot / an oracle-lot site and the open dataset behind it</span>
+  </h1>
+</section>
+
+
+<div class="block">
+  <h3>holylot.app: one person across the whole line, with the data layer opened up for everyone</h3>
+  <div class="tag">Personal project · design + front end + back end + operations · dataset under CC0</div>
+  <p class="lead">holylot.app is a non-profit online oracle-lot reading service I build and run on my own, covering design, front end, back end and operations. While building the site I turned its lowest layer, the poems themselves, into a standalone open dataset, taiwan-oracle-lots. These poems are public wisdom passed down for centuries and should not stay locked inside separate websites, so I proofread the original text and allusion titles entry by entry and released them under CC0 (public domain), free for anyone to use, adapt and redistribute.</p>
+  <div class="srclinks">
+    <a href="https://holylot.app">holylot.app</a>
+    <a href="https://github.com/JiaWen-Shen/taiwan-oracle-lots">Dataset on GitHub</a>
+    <a href="https://github.com/JiaWen-Shen/taiwan-oracle-lots#readme">README</a>
+  </div>
+</div>
+
+<h2 class="section">The open dataset: 8 systems, 479 lots</h2>
+<div class="block">
+  <p>The dataset collects the original poems and allusion titles for 8 oracle-lot systems, 479 lots in all, and publishes them in two formats, structured JSON and human-readable Markdown. Each record carries a stable id, the lot number, the four poem lines, and, where the source provides them, a fortune grade and an allusion title. I proofread every original poem and allusion title by hand, rather than shipping whatever a scraper pulled in.</p>
+  <table>
+    <thead><tr><th>System</th><th class="num">Lots</th><th class="num">With allusion</th></tr></thead>
+    <tbody>
+      <tr><td>Guanyin</td><td class="num">100</td><td class="num">100</td></tr>
+      <tr><td>Guandi</td><td class="num">100</td><td class="num">100</td></tr>
+      <tr><td>Sixty Jiazi</td><td class="num">60</td><td class="num">60</td></tr>
+      <tr><td>Lvzu</td><td class="num">60</td><td class="num">51</td></tr>
+      <tr><td>Fude</td><td class="num">32</td><td class="num">0</td></tr>
+      <tr><td>Baosheng</td><td class="num">60</td><td class="num">0</td></tr>
+      <tr><td>Yuelao, Tainan</td><td class="num">27</td><td class="num">0</td></tr>
+      <tr><td>Yuelao, Lecheng</td><td class="num">40</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+  <p class="note">The poems are traditional public-domain material. The dataset is released under CC0 1.0, usable commercially with no attribution required. The original text was collected mainly from temple sites and circulated lot booklets.</p>
+</div>
+
+<h2 class="section">Where the data stops, and letting the gaps stay gaps</h2>
+<div class="block">
+  <p>The dataset holds only public-domain material: the original poems and the allusion titles. It does not hold the vernacular interpretations, paraphrases or commentary from any website or lot booklet, and it does not hold the full text of the allusion stories. Those works usually belong to whoever wrote them rather than to the public, so they sit outside the line; get them from the original source if you need them.</p>
+  <p>The fortune grade follows the same rule. Temples and booklets use different grade words, and some systems have no consistent grade in their source at all. When that happens, <code>rank</code> is set to <code>null</code> rather than filled with a grading scheme I picked myself. A missing value is left honestly missing, which is better than a value that looks complete but is really one I invented.</p>
+</div>
+
+<h2 class="section">The site itself: a security review and a caching pass</h2>
+<div class="block">
+  <p>In December 2026 I ran a security review of holylot.app and found a hole: traffic could bypass the CDN and reach the origin directly, and the source IP could be forged, which made the rate limit set at the edge useless. Once the review surfaced it, I closed that path.</p>
+  <p>Around the same time I set up edge caching, and TTFB fell from 0.23–0.38s to 0.155–0.280s. The whole line, from design and front end and back end through this kind of operations tuning, is handled by one person.</p>
+</div>
+
+</div>
+
+<footer>
+  holylot.app 是個人非營利專案；背後的籤詩資料集公開在 <a href="https://github.com/JiaWen-Shen/taiwan-oracle-lots">JiaWen-Shen/taiwan-oracle-lots</a>（CC0）。作品集見<a href="../index.html">這裡</a>。
+  <br>holylot.app is a personal non-profit project. The oracle-lot dataset behind it is public at <a href="https://github.com/JiaWen-Shen/taiwan-oracle-lots">JiaWen-Shen/taiwan-oracle-lots</a> under CC0. The portfolio is <a href="../index.html">here</a>.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.tab-btn');
+  var LANGS = { zh: 'zh-TW', en: 'en' };
+  function setLang(lang) {
+    if (!LANGS[lang]) { lang = 'zh'; }
+    btns.forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lang); });
+    document.querySelectorAll('.lang-panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + lang);
+    });
+    document.querySelectorAll('.rail__nav a[data-en]').forEach(function (a) {
+      if (!a.dataset.zh) { a.dataset.zh = a.textContent; }
+      a.textContent = (lang === 'en') ? a.dataset.en : a.dataset.zh;
+    });
+    document.documentElement.lang = LANGS[lang];
+    try { localStorage.setItem('resume-lang', lang); } catch (e) {}
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+  var saved;
+  try { saved = localStorage.getItem('resume-lang'); } catch (e) {}
+  setLang(saved || 'zh');
+})();
+</script>
+
+</body>
+</html>

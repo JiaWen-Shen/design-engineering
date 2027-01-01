@@ -7,126 +7,273 @@
 <meta name="description" content="JiaWen Shen — selected work. Design engineering, AI-enabled design workflows, design system delivery, and product design case studies.">
 <style>
   :root {
-    --bg: #fafaf7;
-    --fg: #1a1a1a;
-    --muted: #6b7280;
-    --accent: #2563eb;
-    --border: #e5e7eb;
-    --card: #ffffff;
+    /* the system */
+    --bg: #ffffff;
+    --ink: #141414;
+    --muted: #6a6a64;
+    --rule: #ebe9e4;
+    --line-art: #8a8a8a;   /* the ink at 50% over white, for diagram strokes */
+    --measure: 36rem;
+    --pad: clamp(24px, 6vw, 88px);
+    --ease: cubic-bezier(.16,1,.3,1);
+    /* old names kept so nothing in the markup breaks */
+    --fg: var(--ink);
+    --text: var(--ink);
+    --border: var(--rule);
+    --card: var(--bg);
+    --accent: var(--ink);
+    --link: var(--ink);
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 86px; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
-    background: var(--bg);
-    color: var(--fg);
-    line-height: 1.7;
-    margin: 0;
-    padding: 40px 24px 80px;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Noto Sans TC", sans-serif;
+    font-size: 17px; line-height: 1.75; padding-top: 62px;
+    -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
   }
-  .container { max-width: 820px; margin: 0 auto; }
-  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
-  h1 { font-size: 32px; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.02em; }
-  .headline { color: var(--fg); font-size: 15px; margin-bottom: 4px; }
-  .location { color: var(--muted); font-size: 14px; }
-  nav.links { margin-top: 14px; font-size: 14px; }
-  nav.links a { color: var(--accent); text-decoration: none; margin-right: 14px; }
-  nav.links a:hover { text-decoration: underline; }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1180px; margin: 0 auto; }
 
-  .tabs { display: flex; gap: 4px; margin-bottom: 28px; border-bottom: 1px solid var(--border); }
-  .tab-btn {
-    background: none; border: none; border-bottom: 2px solid transparent;
-    padding: 10px 18px; font-size: 14px; font-weight: 600; color: var(--muted);
-    cursor: pointer; font-family: inherit;
+  /* ---------- top rail ---------- */
+  .rail {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+    padding: 20px var(--pad) 16px; font-size: 13px; letter-spacing: .02em;
+    background: var(--bg); border-bottom: 1px solid var(--rule);
   }
-  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .rail__nav { display: flex; gap: 18px; align-items: baseline; color: var(--muted); flex-wrap: wrap; }
+  .rail__nav a { position: relative; }
+  .rail__nav a::after {
+    content: ""; position: absolute; left: 0; right: 100%; bottom: -3px;
+    height: 1px; background: var(--ink); transition: right 320ms var(--ease);
+  }
+  .rail__nav a:hover { color: var(--ink); }
+  .rail__nav a:hover::after { right: 0; }
+  .langsw { display: inline-flex; gap: 6px; align-items: baseline; color: var(--muted); }
+  .langsw .tab-btn {
+    font: inherit; font-size: 13px; background: none; border: 0; padding: 0;
+    cursor: pointer; color: var(--muted);
+  }
+  .langsw .tab-btn.active { color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(72px, 14vh, 150px) var(--pad) clamp(66px, 11vh, 118px); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); gap: clamp(36px, 7vw, 96px); align-items: center; }
+  .hero__eyebrow { margin: 0 0 clamp(28px, 5vh, 50px); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .hero__display { margin: 0; font-size: clamp(1.75rem, 3.5vw, 2.9rem); line-height: 1.26; font-weight: 400; letter-spacing: -.02em; }
+  .hero__stmt { display: block; word-break: keep-all; text-wrap: balance; }
+  .hero__stmt--zh { white-space: nowrap; }
+  .hero__credit { display: block; margin-top: 1.1em; font-size: .95rem; line-height: 1.6; letter-spacing: 0; color: var(--muted); }
+  .hero__credit .n { font-variant-numeric: tabular-nums; }
+  .hero__sub { margin: clamp(28px, 4vh, 44px) 0 0; max-width: var(--measure); color: var(--muted); font-size: 1rem; }
+
+  /* ---------- the two-layer diagram ---------- */
+  .diagram { width: 100%; max-width: 440px; height: auto; }
+  .diagram .ln { fill: none; stroke: var(--line-art); stroke-width: 1; stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+                 animation: draw 1200ms var(--ease) forwards; }
+  .diagram .lbl { font-size: 11px; letter-spacing: .06em; fill: var(--muted); opacity: 0; animation: fadein 600ms var(--ease) forwards; }
+  .diagram .lbl--big { font-size: 13px; fill: var(--ink); letter-spacing: 0; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fadein { to { opacity: 1; } }
+
+  /* ---------- sections ---------- */
   .lang-panel { display: none; }
   .lang-panel.active { display: block; }
-
   h2.section {
-    font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;
-    color: var(--muted); margin: 44px 0 14px; font-weight: 600;
+    margin: clamp(72px, 11vh, 124px) 0 18px; padding: 30px var(--pad) 0;
+    border-top: 1px solid var(--rule);
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 400;
   }
-  .intro { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; }
-  .intro p { margin: 0 0 12px; }
-  .intro p:last-child { margin-bottom: 0; }
+  h2.section + * { margin-top: 0; }
 
-  .block { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; margin-bottom: 12px; }
-  .block h3 { font-size: 18px; margin: 0 0 2px; font-weight: 700; }
-  .block h4 { font-size: 15px; margin: 18px 0 6px; font-weight: 600; }
-  .block h4:first-of-type { margin-top: 10px; }
-  .block .tag { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
-  .block > p { margin: 0 0 10px; }
-  .block ul, .block ol { margin: 0 0 10px; padding-left: 20px; }
-  .block li { margin-bottom: 4px; }
-  .block > summary { cursor: pointer; list-style: none; display: block; position: relative; padding-right: 26px; }
+  /* ---------- the portfolio intro ---------- */
+  .intro { padding: 0 var(--pad); max-width: calc(var(--measure) + 2 * var(--pad)); }
+  .intro p { margin: 0 0 14px; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro .lead { font-size: 1.12rem; letter-spacing: -.01em; }
+  .intro ul { margin: 0 0 14px; padding-left: 1.05em; }
+  .intro li { margin-bottom: 7px; }
+
+  /* ---------- collapsible work blocks (portfolio) ---------- */
+  .expand-all {
+    display: inline-block; margin: 26px 0 0; padding: 0 var(--pad); font: inherit; font-size: 13px;
+    color: var(--muted); background: none; border: 0; cursor: pointer;
+  }
+  .expand-all:hover { color: var(--ink); }
+  .block {
+    border-top: 1px solid var(--rule); padding: 0 var(--pad);
+    position: relative; overflow: hidden;
+  }
+  details.block::before {
+    content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0;
+    background: var(--ink); transition: width 520ms var(--ease);
+  }
+  details.block:hover::before { width: 100%; }
+  .block > summary {
+    cursor: pointer; list-style: none; display: block; position: relative;
+    padding: 20px 30px 20px 0;
+  }
   .block > summary::-webkit-details-marker { display: none; }
   .block > summary::after {
-    content: ""; position: absolute; right: 2px; top: 7px;
-    width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
-    transform: rotate(45deg); transition: transform .15s;
+    content: ""; position: absolute; right: 2px; top: 27px;
+    width: 7px; height: 7px; border-right: 1px solid var(--muted); border-bottom: 1px solid var(--muted);
+    transform: rotate(45deg); transition: transform 320ms var(--ease);
   }
-  .block[open] > summary::after { transform: rotate(-135deg); top: 10px; }
-  .block > summary:hover h3 { text-decoration: underline; }
-  .block > summary .tag { margin-bottom: 0; }
-  .block[open] > summary .tag { margin-bottom: 12px; }
-  .block > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+  .block[open] > summary::after { transform: rotate(-135deg); top: 30px; }
+  .block > summary h3 { transition: transform 420ms var(--ease); }
+  details.block:hover > summary h3 { transform: translateX(6px); }
+  .block h3 { font-size: 1.12rem; margin: 0; font-weight: 400; letter-spacing: -.01em; }
+  .block h4 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 28px 0 10px; font-weight: 400; color: var(--muted); }
+  .block .tag { color: var(--muted); font-size: 12px; letter-spacing: .06em; margin-top: 4px; }
+  .block > p, .block > ul, .block > ol, .block > table, .block > figure, .block > div { max-width: 58rem; }
+  .block p, .block ul, .block ol { margin: 0 0 16px; max-width: var(--measure); }
+  .block ul, .block ol { padding-left: 1.05em; }
+  .block li { margin-bottom: 7px; }
+  .block[open] { padding-bottom: 20px; }
 
-  .expand-all {
-    display: inline-block; margin: 0 0 18px; padding: 6px 12px; font: inherit; font-size: 13px;
-    color: var(--muted); background: var(--card); border: 1px solid var(--border);
-    border-radius: 6px; cursor: pointer;
+  /* ---------- the card directory ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0 clamp(28px, 4vw, 56px); padding: 0 var(--pad); }
+  .card {
+    display: block; border-top: 1px solid var(--rule); padding: 20px 0 22px;
+    position: relative; overflow: hidden; color: inherit;
   }
-  .expand-all:hover { color: var(--text); }
-
-  .lead { font-size: 15px; }
-
-  table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 14px; }
-  th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--border); }
-  th { color: var(--muted); font-weight: 600; font-size: 13px; }
-  td code { font-size: 13px; }
-
-  .shot {
-    border: 1px dashed var(--border); border-radius: 6px; background: #f6f6f3;
-    color: var(--muted); font-size: 13px; padding: 22px 16px; text-align: center;
-    margin: 0 0 12px;
+  .card::before {
+    content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0;
+    background: var(--ink); transition: width 520ms var(--ease);
   }
-  figure { margin: 0 0 14px; }
-  figure img {
-    display: block; width: 100%; height: auto;
-    border: 1px solid var(--border); border-radius: 6px; background: #fff;
-  }
-  figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
-  figcaption a { color: var(--accent); }
-  .todo { color: #92400e; background: #fffbeb; border-color: #fde68a; }
-  .note { color: var(--muted); font-size: 13px; border-left: 2px solid var(--border); padding-left: 12px; margin: 0 0 12px; }
+  a.card:hover::before { width: 100%; }
+  .card .tag { color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  .card h3 { margin: 0 0 8px; font-size: 1.08rem; font-weight: 400; letter-spacing: -.01em; transition: transform 420ms var(--ease); }
+  a.card:hover h3 { transform: translateX(6px); }
+  .card p { margin: 0 0 12px; font-size: .94rem; color: var(--muted); }
+  .card .cta { font-size: .88rem; color: var(--ink); }
+  .card .wip { font-size: .88rem; color: var(--muted); }
+  .card .wip::before { content: ""; }
 
-  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
-  footer a { color: var(--muted); }
+  /* ---------- the resume ---------- */
+  .summary { padding: 0 var(--pad); max-width: calc(var(--measure) + 2 * var(--pad)); }
+  .summary p { margin: 0 0 14px; }
+  .summary p:last-child { margin-bottom: 0; }
+  .summary h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; margin: 28px 0 10px; color: var(--muted); }
+  .summary ul { margin: 0 0 14px; padding-left: 1.05em; }
+  .summary li { margin-bottom: 7px; }
+
+  .job { border-top: 1px solid var(--rule); padding: 24px var(--pad) 26px; }
+  .job:first-of-type { border-top: 0; }
+  .job h3 { margin: 0; font-size: 1.18rem; font-weight: 400; letter-spacing: -.01em; }
+  .job .tenure { color: var(--muted); font-size: 13px; letter-spacing: .04em; margin-top: 4px; }
+  .role { margin-top: 26px; max-width: 58rem; }
+  .role:first-of-type { margin-top: 20px; }
+  .role h4 { margin: 0 0 4px; font-size: 1rem; font-weight: 400; }
+  .role .meta { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  .role p { margin: 0 0 12px; max-width: var(--measure); }
+  .role ul, .role ol { margin: 0 0 12px; padding-left: 1.05em; max-width: var(--measure); }
+  .role li { margin-bottom: 6px; }
+
+  .cell { border-top: 1px solid var(--rule); padding: 22px 0 24px; }
+  .cell h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+  .cell ul { margin: 0; padding-left: 1.05em; }
+  .cell li { margin-bottom: 6px; }
+  .cell .edu { margin-bottom: 14px; }
+  .cell .edu:last-child { margin-bottom: 0; }
+  .cell .edu strong { display: block; font-weight: 400; }
+  .cell .edu span { display: block; color: var(--muted); font-size: .92rem; }
+
+  /* ---------- shared content bits ---------- */
+  table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 14.5px; max-width: 58rem; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
+  th { color: var(--muted); font-weight: 400; font-size: 13px; }
+  figure { margin: clamp(30px, 5vh, 52px) 0; max-width: 54rem; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: .88rem; color: var(--muted); max-width: var(--measure); }
+  .shot { color: var(--muted); font-size: .88rem; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 0 16px; max-width: 54rem; }
+  .note { color: var(--muted); font-size: .92rem; border-left: 1px solid var(--rule); padding-left: 14px; margin: 0 0 16px; max-width: var(--measure); }
+  .todo { color: var(--muted); }
+  p a, li a, td a, figcaption a, .note a { border-bottom: 1px solid var(--rule); transition: border-color 240ms var(--ease); }
+  p a:hover, li a:hover, td a:hover, figcaption a:hover, .note a:hover { border-color: var(--ink); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; }
+
+  /* ---------- work case study pages ---------- */
+  .lead { font-size: 1.12rem; letter-spacing: -.01em; max-width: var(--measure); }
+  .srclinks { padding: 0 var(--pad); margin: 24px 0 0; font-size: .92rem; color: var(--muted); }
+  .block .srclinks { padding-left: 0; padding-right: 0; }
+  .srclinks a { border-bottom: 1px solid var(--rule); transition: border-color 240ms var(--ease); margin-right: 16px; }
+  .srclinks a:hover { border-color: var(--ink); }
+  div.block { padding-top: 22px; padding-bottom: 4px; }
+  div.block h3 { font-size: 1.18rem; margin-bottom: 4px; }
+
+  footer { border-top: 1px solid var(--rule); margin-top: clamp(56px, 9vh, 96px); padding: 28px var(--pad) 72px; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    .rail { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .rail > span { white-space: nowrap; }
+    .rail__nav { gap: 14px; font-size: 12.5px; }
+    body { padding-top: 104px; }
+    .rail { padding-top: 14px; padding-bottom: 12px; }
+    html { scroll-padding-top: 118px; }
+  }
+  @media (max-width: 900px) { .hero__grid { grid-template-columns: minmax(0,1fr); } }
+  @media (max-width: 820px) {
+    .hero__stmt--zh { white-space: normal; }
+    .grid { grid-template-columns: minmax(0,1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before { transition-duration: 1ms !important; animation: none !important; }
+    .diagram .ln { stroke-dashoffset: 0; }
+    .diagram .lbl { opacity: 1; }
+  }
 </style>
 </head>
 <body>
 <div class="container">
 
-<header>
-  <h1>作品集 / Portfolio</h1>
-  <div class="headline">JiaWen Shen · Design Engineering Team Lead</div>
-  <div class="location">Taipei, Taipei City, Taiwan</div>
-  <nav class="links">
-    <a href="works.html">作品目錄 / Index</a>
-    <a href="resume.html">履歷 / Resume</a>
+<div class="rail">
+  <span>JiaWen Shen</span>
+  <nav class="rail__nav">
+    <a href="works.html" data-en="Index">作品目錄</a>
+    <a href="resume.html" data-en="Resume">履歷</a>
     <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">LinkedIn</a>
     <a href="https://github.com/JiaWen-Shen">GitHub</a>
     <a href="https://jiawen-shen.github.io/worklog/">Worklog</a>
+    <span class="langsw">
+      <button class="tab-btn active" data-lang="zh">中</button>
+      <span>/</span>
+      <button class="tab-btn" data-lang="en">EN</button>
+    </span>
   </nav>
-</header>
-
-<div class="tabs" role="tablist">
-  <button class="tab-btn active" data-lang="zh" role="tab">中文</button>
-  <button class="tab-btn" data-lang="en" role="tab">English</button>
 </div>
 
 <!-- ======================= 中文 ======================= -->
 <div class="lang-panel active" id="panel-zh">
+
+<section class="hero">
+  <div class="hero__grid">
+    <div>
+      <p class="hero__eyebrow">Design Engineering Team Lead — Taipei</p>
+      <h1 class="hero__display">
+        <span class="hero__stmt hero__stmt--zh">整合團隊資源、導入 AI 工作流</span>
+        <span class="hero__credit"><span class="n">10y+</span> 軟體設計 · <span class="n">2y</span> 管理職 · <span class="n">1y</span> 設計工程師</span>
+      </h1>
+    </div>
+    <svg class="diagram" viewBox="0 0 420 300" role="img" aria-label="兩層架構示意圖：上層是 AI 設計環境，下層是開發工作流">
+      <rect class="ln" style="--len:760" x="20" y="34" width="380" height="96" rx="2"/>
+      <text class="lbl lbl--big" x="34" y="60" style="animation-delay:900ms">第一層 — AI 設計環境</text>
+      <text class="lbl" x="34" y="84" style="animation-delay:1000ms">教材 · bootstrap · 憑證管理</text>
+      <text class="lbl" x="34" y="104" style="animation-delay:1060ms">skill registry · telemetry · session hooks</text>
+      <path class="ln" style="--len:46;animation-delay:600ms" d="M120 130 L120 176"/>
+      <path class="ln" style="--len:46;animation-delay:680ms" d="M210 130 L210 176"/>
+      <path class="ln" style="--len:46;animation-delay:760ms" d="M300 130 L300 176"/>
+      <rect class="ln" style="--len:760;animation-delay:300ms" x="20" y="176" width="380" height="96" rx="2"/>
+      <text class="lbl lbl--big" x="34" y="202" style="animation-delay:1120ms">第二層 — 接進開發工作流</text>
+      <text class="lbl" x="34" y="226" style="animation-delay:1180ms">promotion pipeline · git flow · readiness gate</text>
+      <text class="lbl" x="34" y="246" style="animation-delay:1240ms">design ↔ engineering contract · ADR</text>
+      <path class="ln" style="--len:30;animation-delay:1000ms" d="M210 272 L210 294"/>
+      <path class="ln" style="--len:18;animation-delay:1150ms" d="M203 287 L210 294 L217 287"/>
+    </svg>
+  </div>
+</section>
 
 <div class="intro">
   <p class="lead">我是具有 10 年以上軟體產品設計經驗的設計師，後轉為設計工程師，負責為設計團隊導入 AI 工作流。</p>
@@ -469,8 +616,9 @@
     <div class="tag">獨立完成</div>
   </summary>
   <ul>
-    <li><a href="https://holylot.app">holylot.app</a>：獨立製作、運營的非營利解籤網站，設計、前端、後端、營運全部自己來。2026-12 做了資安盤點，抓到流量可繞過 CDN 直連 origin 且來源 IP 可偽造的破口並修掉；邊緣快取設起來後 TTFB 從 0.23–0.38s 降到 0.155–0.280s。</li>
+    <li><a href="work/holylot.html">holylot.app</a>：獨立製作、運營的非營利解籤網站，設計、前端、後端、營運全部自己來。2026-12 做了資安盤點，抓到流量可繞過 CDN 直連 origin 且來源 IP 可偽造的破口並修掉；邊緣快取設起來後 TTFB 從 0.23–0.38s 降到 0.155–0.280s。背後的籤詩原文與典故整理成 8 系統 479 支的 CC0 開放資料集。<a href="https://holylot.app">線上服務</a>。</li>
     <li>個人 agent operating system：設定與記憶全走 git 同步、兩種 agent runtime 共用一份指引、hook manifest 與驗證器；量測並砍掉每 session context 開銷 36% 到 44%，加 lint gate 防回流。</li>
+    <li><a href="work/cleandupes.html">cleandupes</a>：開源的重複檔案與資料夾清理 Claude Code skill。核心是人機分工：AI 用對話定保留規則，掃描與刪除交給 Python，既好用又省 token、結果可測；刪除要求明確確認、只進垃圾桶，防無腦誤刪。<a href="https://github.com/JiaWen-Shen/cleandupes">原始碼</a>。</li>
   </ul>
 </details>
 
@@ -575,6 +723,33 @@
 </div>
 <!-- ======================= English ======================= -->
 <div class="lang-panel" id="panel-en">
+
+<section class="hero">
+  <div class="hero__grid">
+    <div>
+      <p class="hero__eyebrow">Design Engineering Team Lead — Taipei</p>
+      <h1 class="hero__display">
+        <span class="hero__stmt">Pulling the team's resources together, and bringing AI into the workflow</span>
+        <span class="hero__credit"><span class="n">10y+</span> software design &middot; <span class="n">2y</span> management &middot; <span class="n">1y</span> design engineering</span>
+      </h1>
+    </div>
+    <svg class="diagram" viewBox="0 0 420 300" role="img" aria-label="Two-layer diagram: the AI design environment above, the development workflow below">
+      <rect class="ln" style="--len:760" x="20" y="34" width="380" height="96" rx="2"/>
+      <text class="lbl lbl--big" x="34" y="60" style="animation-delay:900ms">Layer 1 — AI design environment</text>
+      <text class="lbl" x="34" y="84" style="animation-delay:1000ms">material · bootstrap · credentials</text>
+      <text class="lbl" x="34" y="104" style="animation-delay:1060ms">skill registry · telemetry · session hooks</text>
+      <path class="ln" style="--len:46;animation-delay:600ms" d="M120 130 L120 176"/>
+      <path class="ln" style="--len:46;animation-delay:680ms" d="M210 130 L210 176"/>
+      <path class="ln" style="--len:46;animation-delay:760ms" d="M300 130 L300 176"/>
+      <rect class="ln" style="--len:760;animation-delay:300ms" x="20" y="176" width="380" height="96" rx="2"/>
+      <text class="lbl lbl--big" x="34" y="202" style="animation-delay:1120ms">Layer 2 — into the dev workflow</text>
+      <text class="lbl" x="34" y="226" style="animation-delay:1180ms">promotion pipeline · git flow · readiness gate</text>
+      <text class="lbl" x="34" y="246" style="animation-delay:1240ms">design ↔ engineering contract · ADR</text>
+      <path class="ln" style="--len:30;animation-delay:1000ms" d="M210 272 L210 294"/>
+      <path class="ln" style="--len:18;animation-delay:1150ms" d="M203 287 L210 294 L217 287"/>
+    </svg>
+  </div>
+</section>
 
 <div class="intro">
   <p class="lead">I am a designer with over 10 years of experience in software product design, now working as a design engineer, responsible for bringing AI workflows into a design team.</p>
@@ -917,8 +1092,9 @@
     <div class="tag">Built alone</div>
   </summary>
   <ul>
-    <li><a href="https://holylot.app">holylot.app</a>: a non-profit Chinese fortune-stick interpretation site I build and run myself, covering design, front end, back end and operations. A December 2026 security review found that traffic could bypass the CDN and reach the origin directly with a forgeable source IP, which made the existing rate limit useless, and fixed it. After edge caching, TTFB fell from 0.23–0.38s to 0.155–0.280s.</li>
+    <li><a href="work/holylot.html">holylot.app</a>: a non-profit Chinese fortune-stick interpretation site I build and run myself, covering design, front end, back end and operations. A December 2026 security review found that traffic could bypass the CDN and reach the origin directly with a forgeable source IP, which made the existing rate limit useless, and fixed it. After edge caching, TTFB fell from 0.23–0.38s to 0.155–0.280s. The poems and allusion titles behind it are released as a CC0 open dataset, 479 lots across 8 systems. <a href="https://holylot.app">Live service</a>.</li>
     <li>A personal agent operating system: configuration and memory synced through git, one set of instructions shared by two agent runtimes, a hook manifest and validators. Context cost per session was measured and cut by 36% to 44%, with a lint gate to stop it creeping back.</li>
+    <li><a href="work/cleandupes.html">cleandupes</a>: an open-source duplicate file and folder cleanup skill for Claude Code. The core idea is the split of work: the agent sets the keep rules by conversation while Python does the scan and the delete, so it is easy to use, cheap in tokens and testable. Deletion needs an explicit confirmation and only goes to the trash, against mindless mistakes. <a href="https://github.com/JiaWen-Shen/cleandupes">Source</a>.</li>
   </ul>
 </details>
 
@@ -1038,6 +1214,10 @@
     btns.forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lang); });
     document.querySelectorAll('.lang-panel').forEach(function (p) {
       p.classList.toggle('active', p.id === 'panel-' + lang);
+    });
+    document.querySelectorAll('.rail__nav a[data-en]').forEach(function (a) {
+      if (!a.dataset.zh) { a.dataset.zh = a.textContent; }
+      a.textContent = (lang === 'en') ? a.dataset.en : a.dataset.zh;
     });
     document.documentElement.lang = LANGS[lang];
     try { localStorage.setItem('resume-lang', lang); } catch (e) {}

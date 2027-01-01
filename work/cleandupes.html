@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cleandupes · JiaWen Shen</title>
+<meta name="description" content="A manually triggered Claude Code skill that finds byte-identical duplicate files and folders, takes keep rules in plain language, dry-runs, then moves the rest to the macOS trash. Python scans, the agent only converses.">
+<style>
+  :root {
+    /* the system */
+    --bg: #ffffff;
+    --ink: #141414;
+    --muted: #6a6a64;
+    --rule: #ebe9e4;
+    --line-art: #8a8a8a;   /* the ink at 50% over white, for diagram strokes */
+    --measure: 36rem;
+    --pad: clamp(24px, 6vw, 88px);
+    --ease: cubic-bezier(.16,1,.3,1);
+    /* old names kept so nothing in the markup breaks */
+    --fg: var(--ink);
+    --text: var(--ink);
+    --border: var(--rule);
+    --card: var(--bg);
+    --accent: var(--ink);
+    --link: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Noto Sans TC", sans-serif;
+    font-size: 17px; line-height: 1.75; padding-top: 62px;
+    -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1180px; margin: 0 auto; }
+
+  /* ---------- top rail ---------- */
+  .rail {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+    padding: 20px var(--pad) 16px; font-size: 13px; letter-spacing: .02em;
+    background: var(--bg); border-bottom: 1px solid var(--rule);
+  }
+  .rail__nav { display: flex; gap: 18px; align-items: baseline; color: var(--muted); flex-wrap: wrap; }
+  .rail__nav a { position: relative; }
+  .rail__nav a::after {
+    content: ""; position: absolute; left: 0; right: 100%; bottom: -3px;
+    height: 1px; background: var(--ink); transition: right 320ms var(--ease);
+  }
+  .rail__nav a:hover { color: var(--ink); }
+  .rail__nav a:hover::after { right: 0; }
+  .langsw { display: inline-flex; gap: 6px; align-items: baseline; color: var(--muted); }
+  .langsw .tab-btn {
+    font: inherit; font-size: 13px; background: none; border: 0; padding: 0;
+    cursor: pointer; color: var(--muted);
+  }
+  .langsw .tab-btn.active { color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(72px, 14vh, 150px) var(--pad) clamp(66px, 11vh, 118px); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); gap: clamp(36px, 7vw, 96px); align-items: center; }
+  .hero__eyebrow { margin: 0 0 clamp(28px, 5vh, 50px); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .hero__display { margin: 0; font-size: clamp(1.75rem, 3.5vw, 2.9rem); line-height: 1.26; font-weight: 400; letter-spacing: -.02em; }
+  .hero__stmt { display: block; word-break: keep-all; text-wrap: balance; }
+  .hero__stmt--zh { white-space: nowrap; }
+  .hero__credit { display: block; margin-top: 1.1em; font-size: .95rem; line-height: 1.6; letter-spacing: 0; color: var(--muted); }
+  .hero__credit .n { font-variant-numeric: tabular-nums; }
+  .hero__sub { margin: clamp(28px, 4vh, 44px) 0 0; max-width: var(--measure); color: var(--muted); font-size: 1rem; }
+
+  /* ---------- the two-layer diagram ---------- */
+  .diagram { width: 100%; max-width: 440px; height: auto; }
+  .diagram .ln { fill: none; stroke: var(--line-art); stroke-width: 1; stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+                 animation: draw 1200ms var(--ease) forwards; }
+  .diagram .lbl { font-size: 11px; letter-spacing: .06em; fill: var(--muted); opacity: 0; animation: fadein 600ms var(--ease) forwards; }
+  .diagram .lbl--big { font-size: 13px; fill: var(--ink); letter-spacing: 0; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fadein { to { opacity: 1; } }
+
+  /* ---------- sections ---------- */
+  .lang-panel { display: none; }
+  .lang-panel.active { display: block; }
+  h2.section {
+    margin: clamp(72px, 11vh, 124px) 0 18px; padding: 30px var(--pad) 0;
+    border-top: 1px solid var(--rule);
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 400;
+  }
+  h2.section + * { margin-top: 0; }
+
+  /* ---------- the portfolio intro ---------- */
+  .intro { padding: 0 var(--pad); max-width: calc(var(--measure) + 2 * var(--pad)); }
+  .intro p { margin: 0 0 14px; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro .lead { font-size: 1.12rem; letter-spacing: -.01em; }
+  .intro ul { margin: 0 0 14px; padding-left: 1.05em; }
+  .intro li { margin-bottom: 7px; }
+
+  /* ---------- collapsible work blocks (portfolio) ---------- */
+  .expand-all {
+    display: inline-block; margin: 26px 0 0; padding: 0 var(--pad); font: inherit; font-size: 13px;
+    color: var(--muted); background: none; border: 0; cursor: pointer;
+  }
+  .expand-all:hover { color: var(--ink); }
+  .block {
+    border-top: 1px solid var(--rule); padding: 0 var(--pad);
+    position: relative; overflow: hidden;
+  }
+  details.block::before {
+    content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0;
+    background: var(--ink); transition: width 520ms var(--ease);
+  }
+  details.block:hover::before { width: 100%; }
+  .block > summary {
+    cursor: pointer; list-style: none; display: block; position: relative;
+    padding: 20px 30px 20px 0;
+  }
+  .block > summary::-webkit-details-marker { display: none; }
+  .block > summary::after {
+    content: ""; position: absolute; right: 2px; top: 27px;
+    width: 7px; height: 7px; border-right: 1px solid var(--muted); border-bottom: 1px solid var(--muted);
+    transform: rotate(45deg); transition: transform 320ms var(--ease);
+  }
+  .block[open] > summary::after { transform: rotate(-135deg); top: 30px; }
+  .block > summary h3 { transition: transform 420ms var(--ease); }
+  details.block:hover > summary h3 { transform: translateX(6px); }
+  .block h3 { font-size: 1.12rem; margin: 0; font-weight: 400; letter-spacing: -.01em; }
+  .block h4 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 28px 0 10px; font-weight: 400; color: var(--muted); }
+  .block .tag { color: var(--muted); font-size: 12px; letter-spacing: .06em; margin-top: 4px; }
+  .block > p, .block > ul, .block > ol, .block > table, .block > figure, .block > div { max-width: 58rem; }
+  .block p, .block ul, .block ol { margin: 0 0 16px; max-width: var(--measure); }
+  .block ul, .block ol { padding-left: 1.05em; }
+  .block li { margin-bottom: 7px; }
+  .block[open] { padding-bottom: 20px; }
+
+  /* ---------- the card directory ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0 clamp(28px, 4vw, 56px); padding: 0 var(--pad); }
+  .card {
+    display: block; border-top: 1px solid var(--rule); padding: 20px 0 22px;
+    position: relative; overflow: hidden; color: inherit;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0;
+    background: var(--ink); transition: width 520ms var(--ease);
+  }
+  a.card:hover::before { width: 100%; }
+  .card .tag { color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  .card h3 { margin: 0 0 8px; font-size: 1.08rem; font-weight: 400; letter-spacing: -.01em; transition: transform 420ms var(--ease); }
+  a.card:hover h3 { transform: translateX(6px); }
+  .card p { margin: 0 0 12px; font-size: .94rem; color: var(--muted); }
+  .card .cta { font-size: .88rem; color: var(--ink); }
+  .card .wip { font-size: .88rem; color: var(--muted); }
+  .card .wip::before { content: ""; }
+
+  /* ---------- the resume ---------- */
+  .summary { padding: 0 var(--pad); max-width: calc(var(--measure) + 2 * var(--pad)); }
+  .summary p { margin: 0 0 14px; }
+  .summary p:last-child { margin-bottom: 0; }
+  .summary h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; margin: 28px 0 10px; color: var(--muted); }
+  .summary ul { margin: 0 0 14px; padding-left: 1.05em; }
+  .summary li { margin-bottom: 7px; }
+
+  .job { border-top: 1px solid var(--rule); padding: 24px var(--pad) 26px; }
+  .job:first-of-type { border-top: 0; }
+  .job h3 { margin: 0; font-size: 1.18rem; font-weight: 400; letter-spacing: -.01em; }
+  .job .tenure { color: var(--muted); font-size: 13px; letter-spacing: .04em; margin-top: 4px; }
+  .role { margin-top: 26px; max-width: 58rem; }
+  .role:first-of-type { margin-top: 20px; }
+  .role h4 { margin: 0 0 4px; font-size: 1rem; font-weight: 400; }
+  .role .meta { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  .role p { margin: 0 0 12px; max-width: var(--measure); }
+  .role ul, .role ol { margin: 0 0 12px; padding-left: 1.05em; max-width: var(--measure); }
+  .role li { margin-bottom: 6px; }
+
+  .cell { border-top: 1px solid var(--rule); padding: 22px 0 24px; }
+  .cell h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+  .cell ul { margin: 0; padding-left: 1.05em; }
+  .cell li { margin-bottom: 6px; }
+  .cell .edu { margin-bottom: 14px; }
+  .cell .edu:last-child { margin-bottom: 0; }
+  .cell .edu strong { display: block; font-weight: 400; }
+  .cell .edu span { display: block; color: var(--muted); font-size: .92rem; }
+
+  /* ---------- shared content bits ---------- */
+  table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 14.5px; max-width: 58rem; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
+  th { color: var(--muted); font-weight: 400; font-size: 13px; }
+  figure { margin: clamp(30px, 5vh, 52px) 0; max-width: 54rem; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 12px; font-size: .88rem; color: var(--muted); max-width: var(--measure); }
+  .shot { color: var(--muted); font-size: .88rem; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 0 16px; max-width: 54rem; }
+  .note { color: var(--muted); font-size: .92rem; border-left: 1px solid var(--rule); padding-left: 14px; margin: 0 0 16px; max-width: var(--measure); }
+  .todo { color: var(--muted); }
+  p a, li a, td a, figcaption a, .note a { border-bottom: 1px solid var(--rule); transition: border-color 240ms var(--ease); }
+  p a:hover, li a:hover, td a:hover, figcaption a:hover, .note a:hover { border-color: var(--ink); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; }
+
+  /* ---------- work case study pages ---------- */
+  .lead { font-size: 1.12rem; letter-spacing: -.01em; max-width: var(--measure); }
+  .srclinks { padding: 0 var(--pad); margin: 24px 0 0; font-size: .92rem; color: var(--muted); }
+  .block .srclinks { padding-left: 0; padding-right: 0; }
+  .srclinks a { border-bottom: 1px solid var(--rule); transition: border-color 240ms var(--ease); margin-right: 16px; }
+  .srclinks a:hover { border-color: var(--ink); }
+  div.block { padding-top: 22px; padding-bottom: 4px; }
+  div.block h3 { font-size: 1.18rem; margin-bottom: 4px; }
+
+  footer { border-top: 1px solid var(--rule); margin-top: clamp(56px, 9vh, 96px); padding: 28px var(--pad) 72px; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    .rail { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .rail > span { white-space: nowrap; }
+    .rail__nav { gap: 14px; font-size: 12.5px; }
+    body { padding-top: 104px; }
+    .rail { padding-top: 14px; padding-bottom: 12px; }
+    html { scroll-padding-top: 118px; }
+  }
+  @media (max-width: 900px) { .hero__grid { grid-template-columns: minmax(0,1fr); } }
+  @media (max-width: 820px) {
+    .hero__stmt--zh { white-space: normal; }
+    .grid { grid-template-columns: minmax(0,1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before { transition-duration: 1ms !important; animation: none !important; }
+    .diagram .ln { stroke-dashoffset: 0; }
+    .diagram .lbl { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="rail">
+  <span>JiaWen Shen</span>
+  <nav class="rail__nav">
+    <a href="../works.html" data-en="Index">作品目錄</a>
+    <a href="../index.html" data-en="Portfolio">作品集</a>
+    <a href="../resume.html" data-en="Resume">履歷</a>
+    <a href="https://www.linkedin.com/in/jiawen-shen-503b1454/">LinkedIn</a>
+    <a href="https://github.com/JiaWen-Shen">GitHub</a>
+    <a href="https://jiawen-shen.github.io/worklog/">Worklog</a>
+    <span class="langsw">
+      <button class="tab-btn active" data-lang="zh">中</button>
+      <span>/</span>
+      <button class="tab-btn" data-lang="en">EN</button>
+    </span>
+  </nav>
+</div>
+
+<!-- ======================= zh ======================= -->
+<div class="lang-panel active" id="panel-zh">
+
+<section class="hero">
+  <p class="hero__eyebrow">個人開源專案 · 2027-01</p>
+  <h1 class="hero__display">
+    <span class="hero__stmt">cleandupes / 重複檔案與資料夾清理</span>
+  </h1>
+</section>
+
+
+<div class="block">
+  <h3>cleandupes：用對話定規則清重複檔，但掃描與刪除交給程式</h3>
+  <div class="tag">個人開源專案 · 2027-01 · macOS · Claude Code skill</div>
+  <p class="lead">一個手動觸發的 Claude Code skill：掃描電腦找出內容完全相同的重複檔案與重複資料夾，由使用者用自然語言定下要保留哪一份，dry-run 確認後把其餘的移到系統垃圾桶。重點不在「找重複」這件已經有很多工具做的事，而在於人機分工怎麼切，才能又好用、又省 token、又不會誤刪。</p>
+  <div class="srclinks">
+    <a href="https://github.com/JiaWen-Shen/cleandupes">GitHub 原始碼</a>
+    <a href="https://github.com/JiaWen-Shen/cleandupes#readme">README</a>
+  </div>
+</div>
+
+<h2 class="section">核心決定：AI 判斷語意，程式負責掃描</h2>
+<div class="block">
+  <p>掃描、算雜湊、逐檔比對這些粗重又要求精準的工作，全部寫成 Python 腳本，穩定又可重現。AI agent 只做它擅長的：聽懂使用者口語的保留意圖、轉成規則、轉述結果。</p>
+  <p>這樣切有三個好處。使用者不必學設定檔語法，用講的就行（易用）。成千上萬筆檔案清單不會被倒進對話（大幅降低不必要的 token 支出）。刪哪些檔由程式依規則決定，不靠模型逐筆猜（結果穩定、可預測、可測試）。</p>
+</div>
+
+<h2 class="section">不讓使用者無腦誤刪</h2>
+<div class="block">
+  <p>刪除這一步刻意要求使用者親手打出明確的確認字串，「好」「OK」這類隨口回覆都不算，會再問一次。這是故意設的門檻，避免在對話裡順手點頭就把檔案刪掉。</p>
+  <p>外加幾道機械防線：一定先 dry-run 把要刪的列出來；每一組重複至少保留一份，在規劃與執行各檢查一次；執行前對每個要刪的項目重新比對大小與內容，連要保留的那份也確認還在；只移到系統垃圾桶，從不呼叫 <code>rm</code>，要還原就在 Finder 垃圾桶按「放回原處」。</p>
+</div>
+
+<h2 class="section">幾個做得比同類細的地方</h2>
+<div class="block">
+  <p>同類工具多半只比對重複檔案。cleandupes 連「整個內容相同的資料夾」都偵測，並只列最上層那一組，不把同一批重複拆成幾十筆雜訊。</p>
+  <p>它也認得雲端同步資料夾與「線上未下載」的佔位檔，不會誤讀或誤刪還沒下載的檔；刪同步資料夾裡的項目時會先警告「會同步刪到所有裝置」。整包只用系統內建的 Python 與標準函式庫，沒有外部依賴，附 85 個單元測試。</p>
+  <p class="note">只在 Claude Code（含桌面版 Code tab）跑，claude.ai 聊天與 Cowork 的隔離環境碰不到本機真實檔案。已公開為 Claude Code plugin，MIT 授權。</p>
+</div>
+
+</div>
+
+<!-- ======================= en ======================= -->
+<div class="lang-panel" id="panel-en">
+
+<section class="hero">
+  <p class="hero__eyebrow">個人開源專案 · 2027-01</p>
+  <h1 class="hero__display">
+    <span class="hero__stmt">cleandupes / Duplicate file & folder cleanup</span>
+  </h1>
+</section>
+
+
+<div class="block">
+  <h3>cleandupes: set the keep rules by talking, but leave the scan and the delete to code</h3>
+  <div class="tag">Personal open-source project · January 2027 · macOS · Claude Code skill</div>
+  <p class="lead">A manually triggered Claude Code skill. It scans the machine for byte-identical duplicate files and folders, takes the keep rules in plain language, dry-runs, and moves the rest to the system trash once the user confirms. The point is not finding duplicates, which plenty of tools already do, but how the work is split between the person and the agent so the result is easy to use, cheap in tokens, and safe from accidental deletion.</p>
+  <div class="srclinks">
+    <a href="https://github.com/JiaWen-Shen/cleandupes">Source on GitHub</a>
+    <a href="https://github.com/JiaWen-Shen/cleandupes#readme">README</a>
+  </div>
+</div>
+
+<h2 class="section">The core decision: the agent judges meaning, code does the scanning</h2>
+<div class="block">
+  <p>Scanning, hashing and comparing files byte for byte are heavy and have to be exact, so they are all written as Python scripts that run the same way every time. The agent only does what it is good at: understanding the user's spoken intent about what to keep, turning it into rules, and reporting the result.</p>
+  <p>That split buys three things. The user learns no configuration syntax and just says what they want, so it is easy to use. Lists of thousands of files never get poured into the conversation, which cuts unnecessary token cost sharply. And which files get deleted is decided by code following the rules, not guessed by the model one file at a time, so the result is stable, predictable and testable.</p>
+</div>
+
+<h2 class="section">No mindless deletion</h2>
+<div class="block">
+  <p>The delete step deliberately asks the user to type an explicit confirmation string by hand. A casual "ok" does not count, and the skill asks again. This is a deliberate gate, so that nobody wipes files by nodding along in a chat.</p>
+  <p>Several mechanical defences back it up. A dry-run always lists what would be deleted first. Every group of duplicates keeps at least one copy, checked once while planning and once while deleting. Before deleting, each item is compared again by size and content, and the copy being kept is confirmed to still be there. Deletion only moves items to the system trash and never calls <code>rm</code>, so a copy can be restored with "Put Back" in Finder.</p>
+</div>
+
+<h2 class="section">A few things it does more carefully than its peers</h2>
+<div class="block">
+  <p>Most tools of this kind only compare duplicate files. cleandupes also detects whole folders with identical contents and lists only the top-level group, so one batch of duplicates is not broken into dozens of lines.</p>
+  <p>It also recognises cloud sync folders and online-only placeholder files, so it does not misread or delete files that have not been downloaded yet, and it warns before deleting anything inside a sync folder that the delete will propagate to every device. The whole thing uses only the system Python and its standard library, with no external dependencies, and ships with 85 unit tests.</p>
+  <p class="note">It runs only in Claude Code, including the desktop app's Code tab. The isolated environments behind claude.ai chat and Cowork cannot reach real local files. Released as a Claude Code plugin under the MIT licence.</p>
+</div>
+
+</div>
+
+<footer>
+  這是個人開源專案，原始碼公開在 <a href="https://github.com/JiaWen-Shen/cleandupes">JiaWen-Shen/cleandupes</a>（MIT）。作品集見<a href="../index.html">這裡</a>。
+  <br>A personal open-source project. The source is public at <a href="https://github.com/JiaWen-Shen/cleandupes">JiaWen-Shen/cleandupes</a> under the MIT licence. The portfolio is <a href="../index.html">here</a>.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.tab-btn');
+  var LANGS = { zh: 'zh-TW', en: 'en' };
+  function setLang(lang) {
+    if (!LANGS[lang]) { lang = 'zh'; }
+    btns.forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lang); });
+    document.querySelectorAll('.lang-panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + lang);
+    });
+    document.querySelectorAll('.rail__nav a[data-en]').forEach(function (a) {
+      if (!a.dataset.zh) { a.dataset.zh = a.textContent; }
+      a.textContent = (lang === 'en') ? a.dataset.en : a.dataset.zh;
+    });
+    document.documentElement.lang = LANGS[lang];
+    try { localStorage.setItem('resume-lang', lang); } catch (e) {}
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+  var saved;
+  try { saved = localStorage.getItem('resume-lang'); } catch (e) {}
+  setLang(saved || 'zh');
+})();
+</script>
+
+</body>
+</html>
